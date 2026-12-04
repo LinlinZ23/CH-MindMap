@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Browse and search 25 clonal hematopoiesis research articles by corresponding author, institution, country, gene, and publication year.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Clonal Hematopoiesis · Literature Mind Map</title>
+<style>
+:root{--ink:#19283a;--muted:#485b70;--line:#d8e1e8;--surface:#fff;--paper:#f3f6f8;--link:#8a5326;--focus:#126aa4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button,summary{cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:#215d86;text-underline-offset:3px}
+[hidden]{display:none!important}
+header{background:#172b40;color:#fff;padding:34px max(24px,calc((100vw - 1510px)/2)) 29px}
+header h1{font:600 clamp(31px,4vw,51px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:0}
+header p{margin:10px 0 0;color:#d4e5f0}
+header .counts{font-size:13px;margin-top:16px;color:#d4e5f0}
+main{max-width:1560px;margin:auto;padding:20px 24px 34px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+nav input{min-width:200px;flex:1;max-width:425px}
+nav button,nav input,.close{background:white;border:1px solid #abbccc;border-radius:7px;color:var(--ink);padding:7px 11px}
+nav button:hover,nav button[aria-pressed="true"],.close:hover{background:#e6eff5}
+nav button:disabled{opacity:.5;cursor:default}
+.legend{margin:0 0 15px;display:flex;gap:10px 23px;flex-wrap:wrap;color:var(--muted);font-size:12px;align-items:center}
+.key{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:16px;height:10px;border:1px solid #a3b4c4;background:white;display:inline-block}
+.s-author{background:#28506a;border-radius:4px;border-color:#28506a}
+.s-year{background:#e6eef3;border-radius:999px}
+.s-title{border-radius:2px}
+.s-content{border-style:dashed;border-radius:3px}
+.s-link{height:0;border:0;border-top:2px dashed var(--link)}
+#canvas{position:relative;isolation:isolate}
+#edges{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;z-index:2;overflow:visible}
+#edges path{fill:none;stroke:var(--link);stroke-width:2;stroke-dasharray:5 4}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:13px;align-items:start}
+.country-column{display:grid;gap:13px;min-width:0}
+.lane{--accent:#28506a;--light:#e6eff5;background:#eaf0f4;border:1px solid #d6e0e8;border-radius:13px;padding:13px 16px 13px 12px;min-width:0}
+.lane[data-country="Canada"]{--accent:#28605d;--light:#e3f1ee;background:#eaf2ef}
+.lane[data-country="United Kingdom"]{--accent:#4b4c75;--light:#ebebf6;background:#eff0f6}
+.lane[data-country="Switzerland"]{--accent:#3f5c45;--light:#e8f0e9;background:#eff3ef}
+.lane[data-country="China"]{--accent:#694c43;--light:#f4ebe6;background:#f5efeb}
+.lane[data-country="Japan"]{--accent:#73536a;--light:#f2eaf0;background:#f5eef3}
+.lane h2{font-size:16px;line-height:1.25;margin:1px 0 13px;color:var(--accent);font-weight:750}
+.us-region{border-top:1px solid #c8d6e1;padding-top:8px}
+.us-region + .us-region{margin-top:13px}
+.us-region h3.region-heading{margin:0 0 8px;font-size:12px;line-height:1.3;font-weight:750;color:var(--accent)}
+.author{scroll-margin-top:16px;margin:0 0 13px;break-inside:avoid}
+.author:last-child{margin-bottom:0}
+.author>summary{list-style:none;position:relative;padding:10px 29px 9px 11px;background:var(--accent);border-radius:8px;color:white;overflow-wrap:anywhere}
+.author>summary::-webkit-details-marker{display:none}
+.author>summary::after{content:"+";position:absolute;right:10px;top:9px;color:white;font-size:15px}
+.author[open]>summary::after{content:"−"}
+.author-name{display:block;font-size:16px;font-weight:700;line-height:1.25}
+.location{display:block;color:#fff;font-size:11px;margin-top:4px}
+.institution{color:#fff;opacity:.94;font-size:11px;display:block;margin-top:3px;line-height:1.3}
+.stem{border-left:1px solid #9eafbd;margin:0 0 0 10px;padding:8px 0 1px 10px}
+.year-group{position:relative;margin:0 0 8px}
+.year-group:last-child{margin-bottom:0}
+.year-group::before,.paper::before{content:"";position:absolute;width:10px;height:1px;background:#9eafbd;left:-10px;top:12px}
+.year{display:inline-block;padding:1px 8px;border:1px solid #b4c4ce;background:var(--light);color:var(--accent);font-size:12px;font-weight:750;border-radius:999px}
+.year-stem{border-left:1px solid #b5c3cd;margin:0 0 0 8px;padding:6px 0 2px 9px}
+.paper{position:relative;margin:0 0 8px}
+.paper:last-child{margin-bottom:0}
+.title-node{border:1px solid #c5d2dc;background:white;border-radius:5px;padding:8px 9px}
+.title{font-size:13px;font-weight:720;line-height:1.35;margin:0;overflow-wrap:anywhere}
+.journal{font-size:11px;font-style:italic;color:var(--accent);margin:4px 0 0;line-height:1.36}
+.byline{font-size:11px;color:var(--muted);margin:2px 0 0;line-height:1.36}
+.content-node,.jump{border:1px dashed #91a3b4;border-radius:4px;background:white;color:#314a61;font-size:11.5px;text-align:left;padding:3px 7px;line-height:1.45}
+.content-node{margin:6px 0 0 9px;position:relative}
+.content-node::before{content:"";position:absolute;left:-11px;top:-7px;width:8px;height:17px;border-left:1px solid #9eafbd;border-bottom:1px solid #9eafbd}
+.jump{color:#78491f;border-color:#ad825b;margin-top:7px}
+.content-node:hover,.jump:hover{background:#edf4f9}
+.author.flash>summary{outline:3px solid #b47941;outline-offset:3px}
+.notes{color:var(--muted);margin-top:20px;font-size:13px}
+.notes summary{font-weight:700;color:var(--ink)}
+.notes li{overflow-wrap:anywhere}
+#empty{padding:24px 0}
+dialog{padding:0;max-width:min(660px,calc(100% - 28px));width:100%;max-height:calc(100% - 30px);border:1px solid #bccbd6;border-radius:12px;color:var(--ink);box-shadow:0 12px 55px #1526384d}
+dialog::backdrop{background:#14283b80}
+.detail{padding:23px 25px 27px}
+.detail h2{font:600 27px/1.2 Georgia,serif;margin:10px 0}
+.detail p{margin:5px 0 12px}
+.detail .abstract-text{line-height:1.65;overflow-wrap:anywhere}
+.detail h3{font-size:13px;margin:15px 0 2px;color:#2d4e6b}
+.correspondents{margin:6px 0 16px;padding-inline-start:20px}.correspondents li{margin-block:6px}.correspondents span{display:block}
+.detail .meta{font-size:13px;color:var(--muted)}
+.detail .file{overflow-wrap:anywhere}
+.detail .source-links{display:flex;gap:10px 16px;flex-wrap:wrap;margin-top:15px}
+.close{float:right;font-size:13px;margin:0 0 7px 13px}
+@media(max-width:1060px){.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){.lanes{grid-template-columns:1fr}main{padding-inline:12px}header{padding-inline:16px}nav input{max-width:none}}
+@media print{body{background:white}main,header{padding:10px}header{background:white;color:#19283a}header p,header .counts{color:#293d50}nav,dialog,.notes{display:none!important}.lanes{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.country-column{gap:5px}.lane{padding:5px 8px 6px 5px}.author>summary,.lane,.year{-webkit-print-color-adjust:exact;print-color-adjust:exact}.author-name{font-size:12px}.title{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Clonal Hematopoiesis</h1>
+  <p>Literature mind map by corresponding author and publication year</p>
+  <div class="counts" id="counts" role="status"></div>
+</header>
+<main>
+  <nav aria-label="Mind map controls">
+    <input id="search" type="search" aria-label="Filter the mind map" placeholder="Search author, year, gene, title, or DOI" autocomplete="off">
+    <button id="reset" type="button" disabled>Clear search</button>
+    <button id="expand" type="button">Expand all</button>
+    <button id="collapse" type="button">Collapse all</button>
+    <button id="links" type="button" aria-pressed="true">Role cross-links</button>
+  </nav>
+  <div class="legend" aria-label="Node and link legend">
+    <span class="key"><i class="swatch s-author"></i>Corresponding author</span>
+    <span class="key"><i class="swatch s-year"></i>Publication year</span>
+    <span class="key"><i class="swatch s-title"></i>Article and first author</span>
+    <span class="key"><i class="swatch s-content"></i>Article content</span>
+    <span class="key"><i class="swatch s-link"></i>First author → later corresponding author</span>
+  </div>
+  <div id="canvas">
+    <div class="lanes" id="lanes"></div>
+    <noscript>Enable JavaScript for the mind map, or browse the article index below.</noscript>
+    <svg id="edges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  </div>
+  <p id="empty" hidden>No articles match your search.</p>
+  <details class="notes">
+    <summary>Scope and layout</summary>
+    <p>Branches are grouped by publication-time geography, then corresponding author and journal issue year. The advance publication uses its online publication year. Jointly corresponding articles appear under each named correspondent and count once in search results.</p>
+    <p>The 32 source PDFs contain 25 unique journal articles, one duplicate journal PDF, five background-report files, and one meeting abstract. The abstract is linked from the related journal article. Article cards give paraphrased findings and link to the DOI.</p>
+  </details>
+  <details class="notes">
+    <summary>Article index</summary>
+    <ul>
+      <li><a href="https://doi.org/10.1158/2643-3230.BCD-25-0070">Human TET2-Mutant Clonal Hematopoiesis Expansion Is Driven by Distinct Inflammatory Signaling Responses in Stem Cells Versus Myeloid Progeny</a> <span>(Hector Huerga Encabo · Blood Cancer Discovery, 2026)</span></li>
+      <li><a href="https://doi.org/10.3324/haematol.2026.301476">Neutrophil-derived S100A8/A9 is associated with inflammation that supports Dnmt3a-mutant hematopoiesis</a> <span>(Jayna J. Mistry · Haematologica, 2026)</span></li>
+      <li><a href="https://doi.org/10.1038/s41467-025-57238-2">Elevated mitochondrial membrane potential is a therapeutic vulnerability in Dnmt3a-mutant clonal hematopoiesis</a> <span>(Kira A. Young · Nature Communications, 2025)</span></li>
+      <li><a href="https://doi.org/10.1038/s41586-025-08871-w">Metformin reduces the competitive advantage of Dnmt3aᴿ⁸⁷⁸ᴴ HSPCs</a> <span>(Mohsen Hosseini · Nature, 2025)</span></li>
+      <li><a href="https://doi.org/10.1038/s41586-025-08980-6">Mitochondrial metabolism sustains DNMT3A-R882-mutant clonal haematopoiesis</a> <span>(Malgorzata Gozdecka · Nature, 2025)</span></li>
+      <li><a href="https://doi.org/10.1016/j.stem.2025.06.010">Non-canonical functions of DNMT3A in hematopoietic stem cells regulate telomerase activity and genome integrity</a> <span>(Infencia Xavier Raj · Cell Stem Cell, 2025)</span></li>
+      <li><a href="https://doi.org/10.1158/2159-8290.CD-23-1092">CRISPR Dependency Screens in Primary Hematopoietic Stem Cells Identify KDM3B as a Genotype-specific Vulnerability in IDH2- and TET2-mutant Cells</a> <span>(Michael R. Waarts · Cancer Discovery, 2024)</span></li>
+      <li><a href="https://doi.org/10.1016/j.stem.2024.05.010">Selective advantage of mutant stem cells in human clonal hematopoiesis is associated with attenuated response to inflammation and aging</a> <span>(Niels Asger Jakobsen · Cell Stem Cell, 2024)</span></li>
+      <li><a href="https://doi.org/10.1182/blood.2022016835">Aging drives Tet2+/− clonal hematopoiesis via IL-1 signaling</a> <span>(Francisco Caiado · Blood, 2023)</span></li>
+      <li><a href="https://doi.org/10.1182/bloodadvances.2022006968">Cell origin–dependent cooperativity of mutant Dnmt3a and Npm1 in clonal hematopoiesis and myeloid malignancy</a> <span>(Jennifer M. SanMiguel · Blood Advances, 2022)</span></li>
+      <li><a href="https://doi.org/10.1158/2159-8290.CD-22-0086">Distinct Tumor Necrosis Factor Alpha Receptors Dictate Stem Cell Fitness versus Lineage Output in Dnmt3a-Mutant Clonal Hematopoiesis</a> <span>(Jennifer M. SanMiguel · Cancer Discovery, 2022)</span></li>
+      <li><a href="https://doi.org/10.1016/j.stem.2021.03.002">Chronic infection drives Dnmt3a-loss-of-function clonal hematopoiesis via IFNγ signaling</a> <span>(Daniel Hormaechea-Agulla · Cell Stem Cell, 2021)</span></li>
+      <li><a href="https://doi.org/10.1038/s41420-021-00697-5">Oridonin inhibits DNMT3A R882 mutation-driven clonal hematopoiesis and leukemia by inducing apoptosis and necroptosis</a> <span>(Min Liao · Cell Death Discovery, 2021)</span></li>
+      <li><a href="https://doi.org/10.3324/haematol.2018.215269">Clonal hematopoiesis and risk of acute myeloid leukemia</a> <span>(Andrew L. Young · Haematologica, 2019)</span></li>
+      <li><a href="https://doi.org/10.1038/s41375-018-0368-6">Sequentially inducible mouse models reveal that Npm1 mutation causes malignant transformation of Dnmt3a-mutant clonal hematopoiesis</a> <span>(Matthew A. Loberg · Leukemia, 2019)</span></li>
+      <li><a href="https://doi.org/10.1016/j.exphem.2017.11.002">An inflammatory environment containing TNFα favors Tet2-mutant clonal hematopoiesis</a> <span>(Samuel O. Abegunde · Experimental Hematology, 2018)</span></li>
+      <li><a href="https://doi.org/10.1016/j.celrep.2018.03.025">Loss of Dnmt3a Immortalizes Hematopoietic Stem Cells In Vivo</a> <span>(Mira Jeong · Cell Reports, 2018)</span></li>
+      <li><a href="https://doi.org/10.1073/pnas.1703476114">Conditional knockin of Dnmt3a R878H initiates acute myeloid leukemia with mTOR pathway involvement</a> <span>(Yu-Jun Dai · Proceedings of the National Academy of Sciences, 2017)</span></li>
+      <li><a href="https://doi.org/10.1016/j.celrep.2016.09.079">A CRISPR Dropout Screen Identifies Genetic Vulnerabilities and Therapeutic Targets in Acute Myeloid Leukemia</a> <span>(Konstantinos Tzelepis · Cell Reports, 2016)</span></li>
+      <li><a href="https://doi.org/10.1038/ncomms10924">DNMT3A R882 mutants interact with polycomb proteins to block haematopoietic stem and leukaemic cell differentiation</a> <span>(Junji Koya · Nature Communications, 2016)</span></li>
+      <li><a href="https://doi.org/10.1038/nm.4210">DNMT3A mutations promote anthracycline resistance in acute myeloid leukemia via impaired nucleosome remodeling</a> <span>(Olga A. Guryanova · Nature Medicine, 2016)</span></li>
+      <li><a href="https://doi.org/10.1182/blood-2015-11-684225">DOT1L as a therapeutic target for the treatment of DNMT3A-mutant acute myeloid leukemia</a> <span>(Rachel E. Rau · Blood, 2016)</span></li>
+      <li><a href="https://doi.org/10.1016/j.ccell.2016.05.008">Epigenetic Perturbations by Arg882-Mutated DNMT3A Potentiate Aberrant Stem Cell Gene-Expression Program and Acute Leukemia Development</a> <span>(Rui Lu · Cancer Cell, 2016)</span></li>
+      <li><a href="https://doi.org/10.1038/ng.1009">Dnmt3a is essential for hematopoietic stem cell differentiation</a> <span>(Grant A. Challen · Nature Genetics, 2012)</span></li>
+      <li><a href="https://doi.org/10.1038/ng.788">Exome sequencing identifies somatic mutations of DNA methyltransferase gene DNMT3A in acute monocytic leukemia</a> <span>(Xiao-Jing Yan · Nature Genetics, 2011)</span></li>
+    </ul>
+  </details>
+</main>
+<dialog id="dialog" aria-labelledby="detail-title">
+  <section class="detail">
+    <form method="dialog"><button class="close" aria-label="Close article details">Close</button></form>
+    <div id="detail-body"></div>
+  </section>
+</dialog>
+<script id="dataset" type="application/json">{
+  "authors": [
+    {
+      "id": "challen",
+      "name": "Grant A. Challen",
+      "city": "St. Louis, MO, USA",
+      "affiliation": "Division of Oncology, Washington University School of Medicine",
+      "lat": 38.63,
+      "lon": -90.2,
+      "country": "United States",
+      "usRegion": "Midwest"
+    },
+    {
+      "id": "druley",
+      "name": "Todd E. Druley",
+      "city": "St. Louis, MO, USA",
+      "affiliation": "Department of Pediatrics, Washington University School of Medicine",
+      "lat": 38.63,
+      "lon": -90.2,
+      "country": "United States",
+      "usRegion": "Midwest"
+    },
+    {
+      "id": "goodell",
+      "name": "Margaret A. Goodell",
+      "city": "Houston, TX, USA",
+      "affiliation": "Baylor College of Medicine",
+      "lat": 29.76,
+      "lon": -95.37,
+      "country": "United States",
+      "usRegion": "South"
+    },
+    {
+      "id": "king",
+      "name": "Katherine Y. King",
+      "city": "Houston, TX, USA",
+      "affiliation": "Section of Infectious Diseases and Stem Cells and Regenerative Medicine Center, Baylor College of Medicine",
+      "lat": 29.76,
+      "lon": -95.37,
+      "country": "United States",
+      "usRegion": "South"
+    },
+    {
+      "id": "rauh",
+      "name": "Michael J. Rauh",
+      "city": "Kingston, ON, Canada",
+      "affiliation": "Department of Pathology and Molecular Medicine, Queen’s University",
+      "lat": 44.23,
+      "lon": -76.49,
+      "country": "Canada"
+    },
+    {
+      "id": "trowbridge",
+      "name": "Jennifer J. Trowbridge",
+      "city": "Bar Harbor, ME, USA",
+      "affiliation": "The Jackson Laboratory",
+      "lat": 44.39,
+      "lon": -68.2,
+      "country": "United States",
+      "usRegion": "Northeast"
+    },
+    {
+      "id": "steven",
+      "name": "Steven M. Chan",
+      "city": "Toronto, ON, Canada",
+      "affiliation": "Princess Margaret Cancer Centre and University of Toronto",
+      "lat": 43.65,
+      "lon": -79.38,
+      "country": "Canada"
+    },
+    {
+      "id": "levine",
+      "name": "Ross L. Levine",
+      "city": "New York, NY, USA",
+      "affiliation": "Memorial Sloan Kettering Cancer Center",
+      "lat": 40.71,
+      "lon": -74.01,
+      "country": "United States",
+      "usRegion": "Northeast"
+    },
+    {
+      "id": "greg",
+      "name": "Gang Greg Wang",
+      "city": "Chapel Hill, NC, USA",
+      "affiliation": "Lineberger Comprehensive Cancer Center, University of North Carolina School of Medicine",
+      "lat": 35.91,
+      "lon": -79.06,
+      "country": "United States",
+      "usRegion": "South"
+    },
+    {
+      "id": "vassiliou",
+      "name": "George S. Vassiliou",
+      "city": "Cambridge, UK",
+      "affiliation": "Cambridge Stem Cell Institute, University of Cambridge and Wellcome Sanger Institute, Hinxton",
+      "lat": 52.21,
+      "lon": 0.12,
+      "country": "United Kingdom"
+    },
+    {
+      "id": "yusa",
+      "name": "Kosuke Yusa",
+      "city": "Hinxton, UK",
+      "affiliation": "Wellcome Trust Sanger Institute, Wellcome Genome Campus",
+      "lat": 52.08,
+      "lon": 0.18,
+      "country": "United Kingdom"
+    },
+    {
+      "id": "vyas",
+      "name": "Paresh Vyas",
+      "city": "Oxford, UK",
+      "affiliation": "MRC Weatherall Institute of Molecular Medicine, University of Oxford and Oxford University Hospitals",
+      "lat": 51.75,
+      "lon": -1.26,
+      "country": "United Kingdom"
+    },
+    {
+      "id": "bonnet",
+      "name": "Dominique Bonnet",
+      "city": "London, UK",
+      "affiliation": "Haematopoietic Stem Cell Laboratory, The Francis Crick Institute",
+      "lat": 51.51,
+      "lon": -0.13,
+      "country": "United Kingdom"
+    },
+    {
+      "id": "manz",
+      "name": "Markus G. Manz",
+      "city": "Zurich, Switzerland",
+      "affiliation": "Department of Medical Oncology and Hematology, University Hospital Zurich and University of Zurich, Comprehensive Cancer Center Zurich",
+      "lat": 47.38,
+      "lon": 8.54,
+      "country": "Switzerland"
+    },
+    {
+      "id": "jianwei",
+      "name": "Jianwei Wang",
+      "city": "Beijing, China",
+      "affiliation": "School of Pharmaceutical Sciences, Tsinghua University",
+      "lat": 39.9,
+      "lon": 116.41,
+      "country": "China"
+    },
+    {
+      "id": "kurokawa",
+      "name": "Mineo Kurokawa",
+      "city": "Tokyo, Japan",
+      "affiliation": "Graduate School of Medicine, The University of Tokyo and The University of Tokyo Hospital, 7-3-1 Hongo",
+      "lat": 35.68,
+      "lon": 139.69,
+      "country": "Japan"
+    },
+    {
+      "id": "saijuan",
+      "name": "Sai-Juan Chen",
+      "city": "Shanghai, China",
+      "affiliation": "Shanghai Institute of Hematology, Rui Jin Hospital, Shanghai Jiao Tong University School of Medicine; Shanghai Center for Systems Biomedicine, Shanghai Jiao Tong University",
+      "lat": 31.23,
+      "lon": 121.47,
+      "country": "China"
+    },
+    {
+      "id": "wei-li",
+      "name": "Wei Li",
+      "city": "Houston, TX, USA",
+      "affiliation": "Division of Biostatistics, Dan L. Duncan Cancer Center, and Department of Molecular and Cellular Biology, Baylor College of Medicine",
+      "country": "United States",
+      "lat": 29.76,
+      "lon": -95.37,
+      "usRegion": "South"
+    },
+    {
+      "id": "mukherjee",
+      "name": "Siddhartha Mukherjee",
+      "city": "New York, NY, USA",
+      "affiliation": "Columbia University Medical Center",
+      "country": "United States",
+      "lat": 40.84,
+      "lon": -73.94,
+      "usRegion": "Northeast"
+    },
+    {
+      "id": "sun",
+      "name": "Wanling Sun",
+      "city": "Beijing, China",
+      "affiliation": "Department of Hematology, Xuanwu Hospital, Capital Medical University",
+      "country": "China",
+      "lat": 39.9,
+      "lon": 116.41
+    },
+    {
+      "id": "jiang",
+      "name": "Hong Jiang",
+      "city": "Hangzhou, China",
+      "affiliation": "Kidney Disease Center, The First Affiliated Hospital, College of Medicine, Zhejiang University",
+      "country": "China",
+      "lat": 30.27,
+      "lon": 120.16
+    },
+    {
+      "id": "bowman",
+      "name": "Robert L. Bowman",
+      "city": "Philadelphia, PA, USA",
+      "affiliation": "Perelman School of Medicine, University of Pennsylvania",
+      "country": "United States",
+      "lat": 39.95,
+      "lon": -75.19,
+      "usRegion": "Northeast"
+    },
+    {
+      "id": "gozdecka",
+      "name": "Malgorzata Gozdecka",
+      "city": "Cambridge, UK",
+      "affiliation": "Cambridge Stem Cell Institute and Department of Haematology, University of Cambridge",
+      "country": "United Kingdom",
+      "lat": 52.21,
+      "lon": 0.12
+    },
+    {
+      "id": "huntly",
+      "name": "Brian J. P. Huntly",
+      "city": "Cambridge, UK",
+      "affiliation": "Cambridge Stem Cell Institute and Department of Haematology, University of Cambridge; Department of Haematology, Cambridge University Hospitals NHS Foundation Trust",
+      "country": "United Kingdom",
+      "lat": 52.21,
+      "lon": 0.12
+    },
+    {
+      "id": "zheng",
+      "name": "Deyou Zheng",
+      "city": "Bronx, NY, USA",
+      "affiliation": "Departments of Neurology, Genetics, and Neuroscience, Albert Einstein College of Medicine",
+      "country": "United States",
+      "lat": 40.85,
+      "lon": -73.85,
+      "usRegion": "Northeast"
+    },
+    {
+      "id": "yue-ying-wang",
+      "name": "Yue-Ying Wang",
+      "city": "Shanghai, China",
+      "affiliation": "Shanghai Institute of Hematology, Rui Jin Hospital, Shanghai Jiao Tong University School of Medicine",
+      "country": "China",
+      "lat": 31.23,
+      "lon": 121.47
+    },
+    {
+      "id": "zhu-chen",
+      "name": "Zhu Chen",
+      "city": "Shanghai, China",
+      "affiliation": "Shanghai Institute of Hematology, Rui Jin Hospital, Shanghai Jiao Tong University School of Medicine; Shanghai Center for Systems Biomedicine, Shanghai Jiao Tong University",
+      "country": "China",
+      "lat": 31.23,
+      "lon": 121.47
+    },
+    {
+      "id": "rachel-rau",
+      "name": "Rachel E. Rau",
+      "city": "Houston, TX, USA",
+      "affiliation": "Department of Pediatrics, Baylor College of Medicine and Texas Children’s Hospital; Dan L. Duncan Cancer Center",
+      "country": "United States",
+      "lat": 29.76,
+      "lon": -95.37,
+      "usRegion": "South"
+    },
+    {
+      "id": "pina",
+      "name": "Cristina Pina",
+      "city": "Cambridge, UK",
+      "affiliation": "Department of Haematology, NHS Blood and Transplant, University of Cambridge",
+      "country": "United Kingdom",
+      "lat": 52.21,
+      "lon": 0.12
+    }
+  ],
+  "papers": [
+    {
+      "id": "0",
+      "year": 2012,
+      "journal": "Nature Genetics",
+      "doi": "10.1038/ng.1009",
+      "first": "Grant A. Challen",
+      "equal": "Deqiang Sun; Mira Jeong; Min Luo; Jaroslav Jelinek; Jonathan S. Berg",
+      "title": "Dnmt3a is essential for hematopoietic stem cell differentiation",
+      "design": "Conditional Dnmt3a deletion in murine HSCs, followed by serial transplantation and DNA methylation and expression profiling.",
+      "findings": "Dnmt3a-null HSCs accumulated while progressively losing differentiation capacity. Their methylation and expression patterns support a role for Dnmt3a in silencing stem-cell programs during differentiation.",
+      "note": "Published online in December 2011 and assigned to the January 2012 issue.",
+      "correspondents": [
+        "goodell",
+        "wei-li"
+      ],
+      "type": "Research article",
+      "affiliations": {
+        "goodell": "Stem Cells and Regenerative Medicine Center; Center for Cell and Gene Therapy; Department of Pediatrics, Baylor College of Medicine"
+      },
+      "equalNote": "The equal-contribution footnote applies to these five byline authors.",
+      "laterRole": "challen"
+    },
+    {
+      "id": "1",
+      "year": 2016,
+      "journal": "Nature Communications",
+      "doi": "10.1038/ncomms10924",
+      "first": "Junji Koya",
+      "equal": "",
+      "title": "DNMT3A R882 mutants interact with polycomb proteins to block haematopoietic stem and leukaemic cell differentiation",
+      "design": "Murine transplantation with mutant-transduced cells, epigenetic profiling, and assays of cooperation with HOXA9.",
+      "findings": "R882-mutant DNMT3A recruited PRC1 and repressed differentiation-associated genes without corresponding promoter CpG-island methylation changes. Interfering with PRC1 reduced aberrant HSC accumulation and transformation in the study models.",
+      "note": "",
+      "correspondents": [
+        "kurokawa"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "2",
+      "year": 2016,
+      "journal": "Nature Medicine",
+      "doi": "10.1038/nm.4210",
+      "first": "Olga A. Guryanova",
+      "equal": "",
+      "title": "DNMT3A mutations promote anthracycline resistance in acute myeloid leukemia via impaired nucleosome remodeling",
+      "design": "Conditional Dnmt3a R878H mice, leukemia models, chromatin assays and human AML samples.",
+      "findings": "DNMT3A R882 mutations were linked to reduced SPT-16 recruitment and nucleosome eviction after anthracycline exposure. The resulting impairment of chromatin remodeling and DNA damage responses contributed to drug resistance in the study models.",
+      "note": "",
+      "correspondents": [
+        "levine",
+        "mukherjee"
+      ],
+      "type": "Research letter"
+    },
+    {
+      "id": "3",
+      "year": 2018,
+      "journal": "Experimental Hematology",
+      "doi": "10.1016/j.exphem.2017.11.002",
+      "first": "Samuel O. Abegunde",
+      "equal": "",
+      "title": "An inflammatory environment containing TNFα favors Tet2-mutant clonal hematopoiesis",
+      "design": "Murine Tet2-null and human TET2-mutant stem/progenitor clonogenic assays under sustained TNFα exposure.",
+      "findings": "Tet2/TET2-mutant progenitors gained a clonogenic advantage in TNFα-containing cultures. This phenotype was associated with apoptosis resistance and myeloid skewing.",
+      "note": "The journal issue is dated 2018. The PDF filename and DOI string contain 2017.",
+      "correspondents": [
+        "rauh"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "4",
+      "year": 2018,
+      "journal": "Cell Reports",
+      "doi": "10.1016/j.celrep.2018.03.025",
+      "first": "Mira Jeong",
+      "equal": "Hyun Jung Park; Hamza Celik",
+      "title": "Loss of Dnmt3a Immortalizes Hematopoietic Stem Cells In Vivo",
+      "design": "Long-term serial transplantation of murine Dnmt3a-null HSCs and molecular profiling across passages.",
+      "findings": "Dnmt3a-null HSCs regenerated across at least 12 transplant generations. Progressive, focal loss of DNA methylation at regulatory regions associated with self-renewal accompanied their sustained repopulation.",
+      "note": "",
+      "correspondents": [
+        "challen",
+        "goodell"
+      ],
+      "type": "Research article",
+      "affiliations": {
+        "goodell": "Stem Cells and Regenerative Medicine Center and Department of Pediatrics, Baylor College of Medicine"
+      }
+    },
+    {
+      "id": "5",
+      "year": 2019,
+      "journal": "Haematologica",
+      "doi": "10.3324/haematol.2018.215269",
+      "first": "Andrew L. Young",
+      "equal": "Brenda M. Birmann; Todd E. Druley",
+      "title": "Clonal hematopoiesis and risk of acute myeloid leukemia",
+      "design": "Nested case-control study in two prospective cohorts, with error-corrected sequencing of prediagnostic blood from 35 AML cases and matched controls.",
+      "findings": "Clones at or above 1% variant allele frequency were associated with higher odds of subsequent AML (OR 5.4, 95% CI 1.8–16.6). DNMT3A R882H/C variants also showed an association. Risk estimates for smaller clones were less clear.",
+      "note": "",
+      "correspondents": [
+        "druley"
+      ],
+      "type": "Research article",
+      "equalNote": "The equal-contribution footnote applies to these two senior byline authors."
+    },
+    {
+      "id": "6",
+      "year": 2019,
+      "journal": "Leukemia",
+      "doi": "10.1038/s41375-018-0368-6",
+      "first": "Matthew A. Loberg",
+      "equal": "",
+      "title": "Sequentially inducible mouse models reveal that Npm1 mutation causes malignant transformation of Dnmt3a-mutant clonal hematopoiesis",
+      "design": "Independently inducible murine Dnmt3a and Npm1 mutations, with transplantation and sequencing across disease stages.",
+      "findings": "Adding mutant Npm1 to established Dnmt3a-mutant CH produced myeloproliferative disease that progressed to AML after transplantation. Longer intervals between mutations were associated with more aggressive myeloproliferative disease.",
+      "note": "",
+      "correspondents": [
+        "trowbridge"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "7",
+      "year": 2021,
+      "journal": "Cell Death Discovery",
+      "doi": "10.1038/s41420-021-00697-5",
+      "first": "Min Liao",
+      "equal": "",
+      "title": "Oridonin inhibits DNMT3A R882 mutation-driven clonal hematopoiesis and leukemia by inducing apoptosis and necroptosis",
+      "design": "Compound screening and preclinical testing in DNMT3A R882-mutant leukemia cells and murine Dnmt3a R878H hematopoietic models.",
+      "findings": "Oridonin reduced mutant-cell fitness in the study models through pathways involving RIPK1-mediated apoptosis and necroptosis. The work provides preclinical evidence of activity against mutant CH and leukemia.",
+      "note": "",
+      "correspondents": [
+        "jianwei",
+        "sun",
+        "jiang"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "8",
+      "year": 2021,
+      "journal": "Cell Stem Cell",
+      "doi": "10.1016/j.stem.2021.03.002",
+      "first": "Daniel Hormaechea-Agulla",
+      "equal": "Katie A. Matatall",
+      "title": "Chronic infection drives Dnmt3a-loss-of-function clonal hematopoiesis via IFNγ signaling",
+      "design": "Competitive murine HSC chimeras under chronic inflammatory stress and complementary human HSC analyses.",
+      "findings": "Chronic infection and IFNγ exposure favored Dnmt3a-deficient HSCs. Mutant HSCs showed reduced differentiation and apoptosis under stress, and human DNMT3A-mutant HSCs likewise showed an impaired differentiation response to IFNγ.",
+      "note": "",
+      "correspondents": [
+        "king"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "9",
+      "year": 2022,
+      "journal": "Blood Advances",
+      "doi": "10.1182/bloodadvances.2022006968",
+      "first": "Jennifer M. SanMiguel",
+      "equal": "Elizabeth Eudy",
+      "title": "Cell origin–dependent cooperativity of mutant Dnmt3a and Npm1 in clonal hematopoiesis and myeloid malignancy",
+      "design": "Inducible Dnmt3a R878H and Npm1cA alleles in defined murine HSC and MPP populations with transplantation and chromatin profiling.",
+      "findings": "The competitive advantage and strongest susceptibility to Npm1cA-driven transformation mapped to Dnmt3a-mutant HSCs. Npm1cA altered promoter accessibility in a cell-of-origin- and Dnmt3a-dependent manner.",
+      "note": "",
+      "correspondents": [
+        "trowbridge"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "10",
+      "year": 2022,
+      "journal": "Cancer Discovery",
+      "doi": "10.1158/2159-8290.CD-22-0086",
+      "first": "Jennifer M. SanMiguel",
+      "equal": "",
+      "title": "Distinct Tumor Necrosis Factor Alpha Receptors Dictate Stem Cell Fitness versus Lineage Output in Dnmt3a-Mutant Clonal Hematopoiesis",
+      "design": "Aging and transplantation experiments in Dnmt3a R878H mice with genetic manipulation of TNFα receptors.",
+      "findings": "TNFR1 supported mutant HSC competitive fitness. TNFR2 constrained myeloid output with comparatively little effect on HSC fitness, separating effects on clone size from those on mature lineage composition.",
+      "note": "",
+      "correspondents": [
+        "trowbridge"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "11",
+      "year": 2023,
+      "journal": "Blood",
+      "doi": "10.1182/blood.2022016835",
+      "first": "Francisco Caiado",
+      "equal": "",
+      "title": "Aging drives Tet2+/− clonal hematopoiesis via IL-1 signaling",
+      "design": "Murine transplantation and genetic-mosaic models, with cytokine exposure and IL-1 pathway perturbation.",
+      "findings": "Age-associated bone marrow IL-1 supported Tet2-heterozygous clonal expansion by increasing proliferation, differentiation and repopulation. Disrupting IL-1R1 or inhibiting IL-1 signaling reduced expansion.",
+      "note": "",
+      "correspondents": [
+        "manz"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "12",
+      "year": 2024,
+      "journal": "Cell Stem Cell",
+      "doi": "10.1016/j.stem.2024.05.010",
+      "first": "Niels Asger Jakobsen",
+      "equal": "Sven Turkalj; Andy G. X. Zeng",
+      "title": "Selective advantage of mutant stem cells in human clonal hematopoiesis is associated with attenuated response to inflammation and aging",
+      "design": "Single-cell transcriptomics with high-fidelity genotyping of human CH bone marrow.",
+      "findings": "Most DNMT3A- and TET2-mutant expansion occurred within HSCs. Mutant HSCs showed weaker inflammatory transcriptional responses than wild-type HSCs in the same donors, and TET2-mutant clones also showed a myeloid bias.",
+      "note": "",
+      "correspondents": [
+        "vyas"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "13",
+      "year": 2024,
+      "journal": "Cancer Discovery",
+      "doi": "10.1158/2159-8290.CD-23-1092",
+      "first": "Michael R. Waarts",
+      "equal": "Robert L. Bowman; Ross L. Levine",
+      "title": "CRISPR Dependency Screens in Primary Hematopoietic Stem Cells Identify KDM3B as a Genotype-specific Vulnerability in IDH2- and TET2-mutant Cells",
+      "design": "Ex vivo CRISPR dependency screening of mutant murine HSPCs supported by marrow endothelial co-culture.",
+      "findings": "Kdm3b and Jmjd1c emerged as fitness dependencies in Idh2- and Tet2-mutant HSPCs. Kdm3b loss reduced cytokine receptor expression, including Mpl, and sensitized mutant cells to JAK2 inhibition.",
+      "note": "",
+      "correspondents": [
+        "levine",
+        "bowman"
+      ],
+      "type": "Research article",
+      "equalNote": "The equal-contribution footnote applies to these two senior byline authors."
+    },
+    {
+      "id": "14",
+      "year": 2025,
+      "journal": "Cell Stem Cell",
+      "doi": "10.1016/j.stem.2025.06.010",
+      "first": "Infencia Xavier Raj",
+      "equal": "Won Kyun Koh; Jessica Harrison; Christine R. Zhang",
+      "title": "Non-canonical functions of DNMT3A in hematopoietic stem cells regulate telomerase activity and genome integrity",
+      "design": "Murine Dnmt3a allelic series that separates methylation capacity from other functions, tested through serial transplantation.",
+      "findings": "Catalytically impaired Dnmt3a could suppress the expansion of Dnmt3a-null HSCs. Null HSCs sustained telomere length and had higher telomerase activity, implicating a non-canonical role for DNMT3A in HSC longevity and genome stability.",
+      "note": "",
+      "correspondents": [
+        "challen"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "15",
+      "year": 2025,
+      "journal": "Nature Communications",
+      "doi": "10.1038/s41467-025-57238-2",
+      "first": "Kira A. Young",
+      "equal": "",
+      "title": "Elevated mitochondrial membrane potential is a therapeutic vulnerability in Dnmt3a-mutant clonal hematopoiesis",
+      "design": "Murine Dnmt3a R878H HSPCs in aged transplant recipients, metabolic profiling, and human DNMT3A-knockdown HSPCs.",
+      "findings": "Mutant HSPCs had higher oxidative phosphorylation and mitochondrial membrane potential. Mitochondria-targeted compounds exploited this feature and reduced mutant fitness in preclinical models.",
+      "note": "",
+      "correspondents": [
+        "trowbridge"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "16",
+      "year": 2025,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-025-08871-w",
+      "first": "Mohsen Hosseini",
+      "equal": "Veronique Voisin; Ali Chegini; Angelica Varesi; Severine Cathelin",
+      "title": "Metformin reduces the competitive advantage of Dnmt3aᴿ⁸⁷⁸ᴴ HSPCs",
+      "design": "Murine Dnmt3a R878H models, human DNMT3A R882H HSPCs and integrated metabolic and epigenomic profiling.",
+      "findings": "Metformin reduced mutant competitive fitness, increased methylation potential and reversed a subset of aberrant DNA methylation and H3K27me3 profiles in the mouse model. Findings support preclinical investigation of mutant clone suppression.",
+      "note": "",
+      "correspondents": [
+        "steven"
+      ],
+      "type": "Research article",
+      "equalNote": "The equal-contribution footnote applies to these four byline authors."
+    },
+    {
+      "id": "17",
+      "year": 2025,
+      "journal": "Nature",
+      "doi": "10.1038/s41586-025-08980-6",
+      "first": "Malgorzata Gozdecka",
+      "equal": "Monika Dudek; Sean Wen",
+      "title": "Mitochondrial metabolism sustains DNMT3A-R882-mutant clonal haematopoiesis",
+      "design": "Genome-wide dependency screening in mutant primary murine HSPCs, metabolic flux assays, transplant studies, a primary human sample and UK Biobank analysis.",
+      "findings": "Mitochondrial citrate transport and complex I supported mutant HSPC fitness. Metformin suppressed expansion in preclinical models. UK Biobank metformin use was associated with lower prevalence of DNMT3A R882-mutant CH.",
+      "note": "",
+      "correspondents": [
+        "vassiliou",
+        "gozdecka",
+        "huntly"
+      ],
+      "type": "Research article",
+      "affiliations": {
+        "vassiliou": "Cambridge Stem Cell Institute and Department of Haematology, University of Cambridge; Department of Haematology, Cambridge University Hospitals NHS Foundation Trust; Wellcome Sanger Institute, Hinxton"
+      },
+      "equalNote": "The equal-contribution footnote applies to these two byline authors."
+    },
+    {
+      "id": "18",
+      "year": 2026,
+      "journal": "Blood Cancer Discovery",
+      "doi": "10.1158/2643-3230.BCD-25-0070",
+      "first": "Hector Huerga Encabo",
+      "equal": "",
+      "title": "Human TET2-Mutant Clonal Hematopoiesis Expansion Is Driven by Distinct Inflammatory Signaling Responses in Stem Cells Versus Myeloid Progeny",
+      "design": "Human TET2-mutant hematopoietic models and multi-omic analysis of HSPCs and differentiated myeloid cells.",
+      "findings": "TET2-mutant HSPCs showed AP-1 silencing and a blunted response to inflammation. Their monocyte/macrophage progeny instead augmented inflammation, linking stem-cell fitness and inflammatory output to distinct cell states.",
+      "note": "",
+      "correspondents": [
+        "bonnet"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "19",
+      "year": 2026,
+      "journal": "Haematologica",
+      "doi": "10.3324/haematol.2026.301476",
+      "first": "Jayna J. Mistry",
+      "equal": "",
+      "title": "Neutrophil-derived S100A8/A9 is associated with inflammation that supports Dnmt3a-mutant hematopoiesis",
+      "design": "Dnmt3a-mutant transplant mice, marrow inflammatory profiling, conditioned media and tasquinimod experiments.",
+      "findings": "Mutant-associated neutrophils contributed elevated S100A8/A9 in marrow. Inhibition reduced TNFα and IL-6 production in mutant cultures. The data support a model in which S100A8/A9 promotes a cytokine environment that favors mutant hematopoiesis.",
+      "note": "The source is the peer-reviewed advance publication dated October 8, 2026.",
+      "abstractSourceNote": "Based on the article text. The supplied advance publication has no standalone abstract.",
+      "correspondents": [
+        "trowbridge"
+      ],
+      "type": "Advance publication"
+    },
+    {
+      "id": "25",
+      "year": 2016,
+      "journal": "Cancer Cell",
+      "doi": "10.1016/j.ccell.2016.05.008",
+      "first": "Rui Lu",
+      "equal": "",
+      "title": "Epigenetic Perturbations by Arg882-Mutated DNMT3A Potentiate Aberrant Stem Cell Gene-Expression Program and Acute Leukemia Development",
+      "design": "Murine leukemia models combining DNMT3A R882H with mutant NRAS and integrated epigenomic profiling.",
+      "findings": "DNMT3A R882H altered enhancer methylation and active chromatin marks at stemness loci including Meis1. The aberrant transcriptional program supported leukemogenesis and was sensitive to DOT1L inhibition in the models.",
+      "note": "",
+      "correspondents": [
+        "greg",
+        "zheng"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "26",
+      "year": 2017,
+      "journal": "Proceedings of the National Academy of Sciences",
+      "doi": "10.1073/pnas.1703476114",
+      "first": "Yu-Jun Dai",
+      "equal": "Yue-Ying Wang; Jin-Yan Huang; Li Xia",
+      "title": "Conditional knockin of Dnmt3a R878H initiates acute myeloid leukemia with mTOR pathway involvement",
+      "design": "Conditional Dnmt3a R878H knock-in mice with bulk and single-cell transcriptomic profiling and epigenetic analyses.",
+      "findings": "This knock-in model developed AML with an expanded immature compartment. The study implicated mTOR–CDK1–EZH2 signaling and reported a response to rapamycin in mutant mice.",
+      "note": "",
+      "correspondents": [
+        "saijuan",
+        "yue-ying-wang",
+        "zhu-chen"
+      ],
+      "type": "Research article"
+    },
+    {
+      "id": "28",
+      "year": 2016,
+      "journal": "Blood",
+      "doi": "10.1182/blood-2015-11-684225",
+      "first": "Rachel E. Rau",
+      "equal": "",
+      "title": "DOT1L as a therapeutic target for the treatment of DNMT3A-mutant acute myeloid leukemia",
+      "design": "Dnmt3a-null murine HSCs, DNMT3A-mutant human AML cells and samples, and a rat xenograft model.",
+      "findings": "Dnmt3a loss increased Dot1l expression and H3K79 methylation at DNA methylation canyons. DOT1L inhibition reduced oncogenic expression and impaired mutant AML growth in multiple preclinical models.",
+      "note": "The supplied collection also includes the related 2014 Blood meeting abstract.",
+      "correspondents": [
+        "goodell",
+        "rachel-rau"
+      ],
+      "type": "Research article",
+      "affiliations": {
+        "goodell": "Department of Pediatrics; Dan L. Duncan Cancer Center; Department of Molecular and Human Genetics; Stem Cells and Regenerative Medicine Center; Center for Cell and Gene Therapy, Baylor College of Medicine"
+      }
+    },
+    {
+      "id": "29",
+      "year": 2016,
+      "journal": "Cell Reports",
+      "doi": "10.1016/j.celrep.2016.09.079",
+      "first": "Konstantinos Tzelepis",
+      "equal": "Hiroko Koike-Yusa",
+      "title": "A CRISPR Dropout Screen Identifies Genetic Vulnerabilities and Therapeutic Targets in Acute Myeloid Leukemia",
+      "design": "Genome-wide CRISPR dropout screens in AML cell lines with follow-up in mouse models and primary human AML samples.",
+      "findings": "The screen identified leukemia dependencies, including KAT2A. Genetic or pharmacologic inhibition impaired AML cell growth and promoted differentiation in the tested systems.",
+      "note": "",
+      "correspondents": [
+        "yusa",
+        "pina",
+        "vassiliou"
+      ],
+      "type": "Research resource",
+      "affiliations": {
+        "vassiliou": "Wellcome Trust Sanger Institute, Hinxton; Department of Haematology, Cambridge University Hospitals NHS Trust; Wellcome Trust-MRC Stem Cell Institute, University of Cambridge"
+      }
+    },
+    {
+      "id": "31",
+      "year": 2011,
+      "journal": "Nature Genetics",
+      "doi": "10.1038/ng.788",
+      "first": "Xiao-Jing Yan",
+      "equal": "Jie Xu; Zhao-Hui Gu; Chun-Ming Pan; Gang Lu",
+      "title": "Exome sequencing identifies somatic mutations of DNA methyltransferase gene DNMT3A in acute monocytic leukemia",
+      "design": "Paired exome sequencing in AML-M5, targeted validation in an expanded cohort, and functional assays of DNMT3A variants.",
+      "findings": "DNMT3A mutations occurred in 23 of 112 AML-M5 cases. Study variants showed altered enzymatic activity or histone affinity, alongside methylation and/or gene-expression differences in mutant cases.",
+      "note": "",
+      "correspondents": [
+        "saijuan",
+        "zhu-chen"
+      ],
+      "type": "Research article"
+    }
+  ],
+  "yearRange": "2011–2026"
+}</script>
+<script>
+'use strict';
+const dataset = JSON.parse(document.getElementById('dataset').textContent);
+const people = new Map(dataset.authors.map(author => [author.id, author]));
+const byId = id => document.getElementById(id);
+const canvas = byId('canvas');
+const lanes = byId('lanes');
+const edges = {
+  svg: byId('edges'),
+  visible: true,
+  items: []
+};
+const dialog = byId('dialog');
+const search = byId('search');
+const countryColumns = [
+  ['United States'],
+  ['Canada'],
+  ['United Kingdom', 'Switzerland'],
+  ['China', 'Japan']
+];
+
+function element(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content) node.textContent = content;
+  return node;
+}
+
+function sourceLink(label, target) {
+  const link = element('a', '', label);
+  link.href = target;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
+function showPaper(paper) {
+  const body = byId('detail-body');
+  const title = element('h2', '', paper.title);
+  title.id = 'detail-title';
+  body.replaceChildren(
+    element('p', 'meta', [paper.journal, paper.year, paper.type].join(' · ')),
+    title,
+    element('p', 'meta', 'First author · ' + paper.first)
+  );
+  if (paper.equal) {
+    const label = paper.equalNote ? 'Equal contribution credit' : 'Co-first authors';
+    body.append(element('p', 'meta', label + ' · ' + paper.equal));
+    if (paper.equalNote) body.append(element('p', 'meta', paper.equalNote));
+  }
+  body.append(element('h3', '', 'Corresponding authors'));
+  const correspondents = element('ul', 'correspondents');
+  for (const id of paper.correspondents) {
+    const author = people.get(id);
+    const affiliation = paper.affiliations?.[id] || author.affiliation;
+    const item = element('li');
+    item.append(element('strong', '', author.name), element('span', 'meta', affiliation + ' · ' + author.city));
+    correspondents.append(item);
+  }
+  body.append(correspondents);
+  body.append(
+    element('h3', '', 'Study design'),
+    element('p', '', paper.design),
+    element('h3', '', paper.abstractSourceNote ? 'Extended summary' : 'Abstract summary'),
+    element('p', 'abstract-text', paper.findings)
+  );
+  if (paper.abstractSourceNote) body.append(element('p', 'meta', paper.abstractSourceNote));
+  if (paper.note) body.append(element('p', 'meta', paper.note));
+  const sources = element('div', 'source-links');
+  sources.append(sourceLink('Publisher · ' + paper.doi, 'https://doi.org/' + paper.doi));
+  if (paper.id === '28') {
+    sources.append(sourceLink('2014 meeting abstract', 'https://doi.org/10.1182/blood.V124.21.614.614'));
+  }
+  body.append(sources);
+  dialog.showModal();
+}
+
+function jumpTo(author) {
+  const detail = byId('author-' + author.id);
+  if (detail.hidden) {
+    search.value = '';
+    applySearch();
+  }
+  detail.open = true;
+  detail.classList.add('flash');
+  detail.querySelector('summary').focus({preventScroll:true});
+  detail.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'center'});
+  setTimeout(() => detail.classList.remove('flash'), 1800);
+}
+
+function buildPaper(paper, author) {
+  const paperNode = element('article', 'paper');
+  paperNode.dataset.paper = paper.id;
+  const title = element('div', 'title-node');
+  title.append(
+    element('h3', 'title', paper.title),
+    element('p', 'journal', paper.journal),
+    element('p', 'byline', 'First author · ' + paper.first)
+  );
+  const target = people.get(paper.laterRole);
+  if (target) {
+    const jump = element('button', 'jump', '↗ ' + target.name + ' · later correspondence');
+    jump.type = 'button';
+    jump.addEventListener('click', () => jumpTo(target));
+    title.append(jump);
+    edges.items.push({paperNode, source:author.id, target:target.id});
+  }
+  const content = element('button', 'content-node', 'Article content');
+  content.type = 'button';
+  content.setAttribute('aria-label', 'Article content for ' + paper.title);
+  content.addEventListener('click', () => showPaper(paper));
+  paperNode.append(title, content);
+  return paperNode;
+}
+
+function buildAuthor(author) {
+  const branch = element('details', 'author');
+  branch.id = 'author-' + author.id;
+  branch.open = true;
+  const summary = element('summary');
+  summary.append(element('span', 'author-name', author.name),
+    element('span', 'location', author.city),
+    element('span', 'institution', author.affiliation));
+  const stem = element('div', 'stem');
+  const papers = dataset.papers.filter(paper => paper.correspondents.includes(author.id));
+  const years = [...new Set(papers.map(paper => paper.year))].sort();
+  for (const year of years) {
+    const group = element('div', 'year-group');
+    const children = element('div', 'year-stem');
+    papers.filter(paper => paper.year === year).forEach(paper => children.append(buildPaper(paper, author)));
+    group.append(element('span', 'year', String(year)), children);
+    stem.append(group);
+  }
+  branch.append(summary, stem);
+  branch.addEventListener('toggle', drawLinks);
+  return branch;
+}
+
+for (const countries of countryColumns) {
+  const column = element('div', 'country-column');
+  for (const country of countries) {
+    const lane = element('section', 'lane');
+    lane.dataset.country = country;
+    lane.append(element('h2', '', country));
+    const authors = dataset.authors.filter(author => author.country === country);
+    if (country === 'United States') {
+      for (const region of ['Midwest', 'South', 'Northeast']) {
+        const regionalAuthors = authors.filter(author => author.usRegion === region)
+          .sort((a, b) => a.lon - b.lon || b.lat - a.lat || a.name.localeCompare(b.name));
+        if (!regionalAuthors.length) continue;
+        const section = element('section', 'us-region');
+        section.append(element('h3', 'region-heading', region));
+        regionalAuthors.forEach(author => section.append(buildAuthor(author)));
+        lane.append(section);
+      }
+    } else {
+      authors.sort((a, b) => b.lat - a.lat || a.lon - b.lon || a.name.localeCompare(b.name))
+        .forEach(author => lane.append(buildAuthor(author)));
+    }
+    column.append(lane);
+  }
+  lanes.append(column);
+}
+
+function drawLinks() {
+  edges.svg.replaceChildren();
+  if (!edges.visible || canvas.hidden || matchMedia('(max-width: 530px)').matches) return;
+  const origin = canvas.getBoundingClientRect();
+  for (const {paperNode: paperElement, source, target} of edges.items) {
+    const authorElement = byId('author-' + target);
+    const sourceBranch = byId('author-' + source);
+    if (paperElement.hidden || authorElement.hidden || !sourceBranch.open) continue;
+    const start = paperElement.querySelector('.title-node').getBoundingClientRect();
+    const end = authorElement.querySelector('summary').getBoundingClientRect();
+    const x1 = start.right - origin.left;
+    const y1 = start.top + start.height / 2 - origin.top;
+    const x2 = end.right - origin.left;
+    const y2 = end.top + end.height / 2 - origin.top;
+    const gutter = Math.max(x1,x2) + 10;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const arrow = ' M ' + (x2+5) + ' ' + (y2-4) + ' L ' + x2 + ' ' + y2 + ' L ' + (x2+5) + ' ' + (y2+4);
+    path.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' H ' + gutter + ' V ' + y2 + ' H ' + x2 + arrow);
+    edges.svg.append(path);
+  }
+}
+function updateCount(papers, authors) {
+  const total = dataset.papers.length;
+  const label = papers === total ? papers + ' journal articles' : papers + ' of ' + total + ' articles';
+  byId('counts').textContent = label + ' · ' + authors + ' corresponding authors · ' + dataset.yearRange;
+  byId('empty').hidden = papers > 0;
+  byId('canvas').hidden = papers === 0;
+}
+function normalize(value) {
+  return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/[ᴿ⁰¹²³⁴⁵⁶⁷⁸⁹]/g, char => 'r0123456789'['ᴿ⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(char)]);
+}
+const searchIndex = new Map(dataset.papers.map(paper => {
+  const correspondents = paper.correspondents.map(id => Object.values(people.get(id)).join(' '));
+  const text = [paper.title, paper.journal, paper.type, paper.year, paper.doi, paper.first,
+    paper.equal, paper.design, paper.findings, paper.note,
+    ...Object.values(paper.affiliations || {}), ...correspondents].join(' ');
+  return [paper.id, normalize(text)];
+}));
+const paperNodes = [...lanes.querySelectorAll('.paper')];
+
+function applySearch() {
+  const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+  const matching = new Set(dataset.papers
+    .filter(paper => terms.every(term => searchIndex.get(paper.id).includes(term)))
+    .map(paper => paper.id));
+  paperNodes.forEach(node => { node.hidden = !matching.has(node.dataset.paper); });
+  byId('reset').disabled = !search.value;
+  let branches = 0;
+  for (const author of dataset.authors) {
+    const branch = byId('author-' + author.id);
+    branch.querySelectorAll('.year-group').forEach(group => {
+      group.hidden = !group.querySelector('.paper:not([hidden])');
+    });
+    branch.hidden = !branch.querySelector('.year-group:not([hidden])');
+    if (!branch.hidden) {
+      if (terms.length) branch.open = true;
+      branches++;
+    }
+  }
+  for (const section of lanes.querySelectorAll('.us-region')) {
+    section.hidden = !section.querySelector('.author:not([hidden])');
+  }
+  for (const column of lanes.children) {
+    for (const lane of column.children) {
+      lane.hidden = !lane.querySelector('.author:not([hidden])');
+    }
+    column.hidden = [...column.children].every(lane => lane.hidden);
+  }
+  updateCount(matching.size, branches);
+  drawLinks();
+}
+search.addEventListener('input', applySearch);
+byId('reset').addEventListener('click', () => {
+  search.value = '';
+  applySearch();
+  search.focus();
+});
+byId('expand').addEventListener('click', () => lanes.querySelectorAll('.author:not([hidden])').forEach(branch => {branch.open = true;}));
+byId('collapse').addEventListener('click', () => lanes.querySelectorAll('.author').forEach(branch => {branch.open = false;}));
+byId('links').addEventListener('click', event => {
+  edges.visible = !edges.visible;
+  event.currentTarget.setAttribute('aria-pressed', String(edges.visible));
+  canvas.querySelectorAll('.jump').forEach(jump => {jump.hidden = !edges.visible;});
+  drawLinks();
+});
+updateCount(dataset.papers.length, dataset.authors.length);
+new ResizeObserver(drawLinks).observe(canvas);
+window.addEventListener('resize', drawLinks);
+drawLinks();
+</script>
+</body>
+</html>
