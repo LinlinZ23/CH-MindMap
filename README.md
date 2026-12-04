@@ -4,7 +4,7 @@ An interactive literature map of clonal hematopoiesis and its links to acute mye
 
 ## Browse the map
 
-Open [the GitHub Pages site](https://linlinz23.github.io/CH-MindMap/) when it goes live, or open [`index.html`](index.html) locally in a web browser.
+Open [CH-MindMap](https://linlinz23.github.io/CH-MindMap/), or open [`CH-MindMap.html`](CH-MindMap.html) locally in a web browser.
 
 - Expand a corresponding author's branch to browse papers from oldest to newest.
 - Search by author, institution, location, year, title, journal, DOI, gene, or a term from the study summary. Try `Trowbridge 2022`, `TET2 IL-1`, or `metformin`.
