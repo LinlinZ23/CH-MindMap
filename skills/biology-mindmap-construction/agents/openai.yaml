@@ -1,0 +1,7 @@
+interface:
+  display_name: Biology Mindmap Construction
+  short_description: Build interactive biology literature mind maps
+  default_prompt: Use $biology-mindmap-construction to build a searchable, geographically
+    organized mind map from these biology papers.
+policy:
+  allow_implicit_invocation: true
