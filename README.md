@@ -1,6 +1,6 @@
 # CH-MindMap
 
-An interactive literature map of clonal hematopoiesis and its links to acute myeloid leukemia. The map covers 26 journal articles and 30 corresponding authors from 2011 to 2026, including studies of **DNMT3A**, **TET2**, inflammatory signaling, clonal fitness, and leukemic progression.
+An interactive literature map of clonal hematopoiesis and its links to acute myeloid leukemia. The map covers 34 journal articles and 37 corresponding authors from 2011 to 2026, including studies of **DNMT3A**, **TET2**, inflammatory signaling, clonal fitness, and leukemic progression.
 
 ## Browse the map
 
@@ -13,6 +13,19 @@ Open [CH-MindMap](https://linlinz23.github.io/CH-MindMap/CH-MindMap.html), or op
 - Use the **Research timeline** to browse findings by year. Each author branch and the **Publication summary by PI** table show the number of corresponding-author papers in the map and the latest mapped year.
 - Open **Article content** to see the study design, findings, author affiliations, and publisher link.
 - Open the **Article index** to browse one list of publisher links.
+
+## Newly indexed papers
+
+This update adds six research articles and two peer-reviewed reviews.
+
+- [Clonal hematopoiesis and its progression to myeloid neoplasms: insights into risk, biology, and therapeutic strategies](https://doi.org/10.3324/haematol.2025.287488) · *Haematologica*, 2026
+- [Stromal cell senescence augments haematopoietic cell fitness in clonal haematopoiesis](https://doi.org/10.1038/s41556-026-02025-4) · *Nature Cell Biology*, 2026
+- [Single-cell multi-omics of human clonal hematopoiesis reveals that DNMT3A R882 mutations perturb early progenitor states through selective hypomethylation](https://doi.org/10.1038/s41588-022-01179-9) · *Nature Genetics*, 2022
+- [Systematic Profiling of DNMT3A Variants Reveals Protein Instability Mediated by the DCAF8 E3 Ubiquitin Ligase Adaptor](https://doi.org/10.1158/2159-8290.CD-21-0560) · *Cancer Discovery*, 2022
+- [Alterations to DNMT3A in Hematologic Malignancies](https://doi.org/10.1158/0008-5472.CAN-20-3033) · *Cancer Research*, 2021
+- [Hotspot DNMT3A mutations in clonal hematopoiesis and acute myeloid leukemia sensitize cells to azacytidine via viral mimicry response](https://doi.org/10.1038/s43018-021-00213-9) · *Nature Cancer*, 2021
+- [The R882H DNMT3A hot spot mutation stabilizes the formation of large DNMT3A oligomers with low DNA methyltransferase activity](https://doi.org/10.1074/jbc.RA119.010126) · *Journal of Biological Chemistry*, 2019
+- [Haploinsufficiency for DNA methyltransferase 3A predisposes hematopoietic cells to myeloid malignancies](https://doi.org/10.1172/JCI93041) · *Journal of Clinical Investigation*, 2017
 
 ## Newest articles
 
