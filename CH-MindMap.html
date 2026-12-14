@@ -219,11 +219,11 @@ button.text-button:hover{color:#124569}
   </section>
   <details class="notes">
     <summary>Scope and layout</summary>
-    <p>Branches are grouped by publication-time geography, then corresponding author and journal issue year. The advance publication uses its online publication year. Jointly corresponding articles appear under each named correspondent and count once in search results.</p>
+    <p>Branches are grouped by publication-time geography, then corresponding author and journal issue year. Advance publications use their online publication year until assigned to a published issue. Jointly corresponding articles appear under each named correspondent and count once in search results.</p>
     <p>Geographic columns start with the United States and run west to east according to the westernmost mapped affiliation in each country or U.S. region. Within each column, authors are ordered by longitude, then by latitude from north to south when longitudes tie.</p>
     <p>The map retains previously indexed articles and incorporates new papers from the project folder. The corpus includes selected peer-reviewed reviews. Duplicate copies and background reports are excluded. The 2014 Blood meeting abstract is linked from the related journal article.</p>
     <p>Teal article links jump between placements of the same jointly corresponding paper. The collaboration table groups shared papers by author pair. Dashed amber arrows remain visible as links between author headings when branches are collapsed and trace first authorship to later correspondence when the first author and the source correspondent share an affiliation listed on the earlier paper. If several qualify, the link is shown under the corresponding author listed last in the earlier paper’s byline. Shared affiliations document authorship roles and institutional ties.</p>
-    <p>Recent highlights use the publisher-recorded online publication date during the month ending on the map update date. Article cards give paraphrased findings and link to the DOI.</p>
+    <p>Recent highlights use the first online publication date during the month ending on the map update date. Article cards give paraphrased findings and link to the DOI.</p>
   </details>
   <details class="notes">
     <summary>Article index</summary>
@@ -623,6 +623,109 @@ button.text-button:hover{color:#124569}
       "lon": -73.97,
       "country": "United States",
       "usRegion": "Northeast"
+    },
+    {
+      "id": "sanders",
+      "name": "Mathijs A. Sanders",
+      "city": "Hinxton, UK",
+      "affiliation": "Wellcome Sanger Institute; Erasmus University Medical Center, Rotterdam",
+      "lat": 52.08,
+      "lon": 0.19,
+      "country": "United Kingdom"
+    },
+    {
+      "id": "zehir",
+      "name": "Ahmet Zehir",
+      "city": "New York, NY, USA",
+      "affiliation": "Department of Pathology, Memorial Sloan Kettering Cancer Center",
+      "lat": 40.76,
+      "lon": -73.96,
+      "country": "United States",
+      "usRegion": "Northeast"
+    },
+    {
+      "id": "papaemmanuil",
+      "name": "Elli Papaemmanuil",
+      "city": "New York, NY, USA",
+      "affiliation": "Computational Oncology Service, Memorial Sloan Kettering Cancer Center",
+      "lat": 40.76,
+      "lon": -73.96,
+      "country": "United States",
+      "usRegion": "Northeast"
+    },
+    {
+      "id": "gerstung",
+      "name": "Moritz Gerstung",
+      "city": "Heidelberg, Germany",
+      "affiliation": "German Cancer Research Center (DKFZ); EMBL-EBI, Hinxton",
+      "lat": 49.41,
+      "lon": 8.67,
+      "country": "Germany"
+    },
+    {
+      "id": "hosseini",
+      "name": "Mohsen Hosseini",
+      "city": "Toronto, ON, Canada",
+      "affiliation": "Princess Margaret Cancer Centre",
+      "lat": 43.66,
+      "lon": -79.39,
+      "country": "Canada"
+    },
+    {
+      "id": "laurenti",
+      "name": "Elisa Laurenti",
+      "city": "Cambridge, UK",
+      "affiliation": "Department of Haematology and Cambridge Stem Cell Institute, University of Cambridge",
+      "lat": 52.2,
+      "lon": 0.12,
+      "country": "United Kingdom"
+    },
+    {
+      "id": "hajishengallis",
+      "name": "George Hajishengallis",
+      "city": "Philadelphia, PA, USA",
+      "affiliation": "Department of Basic and Translational Sciences, Penn Dental Medicine, University of Pennsylvania",
+      "lat": 39.95,
+      "lon": -75.2,
+      "country": "United States",
+      "usRegion": "Northeast"
+    },
+    {
+      "id": "nangalia",
+      "name": "Jyoti Nangalia",
+      "city": "Hinxton, UK",
+      "affiliation": "Wellcome Sanger Institute; Cambridge Stem Cell Institute and Department of Haematology, University of Cambridge",
+      "lat": 52.08,
+      "lon": 0.19,
+      "country": "United Kingdom"
+    },
+    {
+      "id": "sankaran",
+      "name": "Vijay G. Sankaran",
+      "city": "Boston, MA, USA",
+      "affiliation": "Boston Children’s Hospital; Harvard Medical School; Dana-Farber Cancer Institute; Broad Institute; Harvard Stem Cell Institute",
+      "lat": 42.34,
+      "lon": -71.11,
+      "country": "United States",
+      "usRegion": "Northeast"
+    },
+    {
+      "id": "watson",
+      "name": "Caroline J. Watson",
+      "city": "Cambridge, UK",
+      "affiliation": "Department of Oncology and CRUK Cambridge Cancer Centre, University of Cambridge",
+      "lat": 52.2,
+      "lon": 0.12,
+      "country": "United Kingdom"
+    },
+    {
+      "id": "blundell",
+      "name": "Jamie R. Blundell",
+      "city": "Cambridge, UK",
+      "affiliation": "Department of Oncology and CRUK Cambridge Cancer Centre, University of Cambridge",
+      "lat": 52.2,
+      "lon": 0.12,
+      "country": "United Kingdom"
     }
   ],
   "papers": [
@@ -967,7 +1070,27 @@ button.text-button:hover{color:#124569}
         "steven"
       ],
       "type": "Research article",
-      "equalNote": "The equal-contribution footnote applies to these four byline authors."
+      "equalNote": "The equal-contribution footnote applies to these four byline authors.",
+      "publishedOn": "2025-04-16",
+      "roleEvidence": {
+        "firstAuthorId": "hosseini",
+        "laterPaperId": "44",
+        "bylineCorrespondents": [
+          "steven"
+        ],
+        "firstAddressIds": [
+          "1"
+        ],
+        "correspondentAddressIds": {
+          "steven": [
+            "1",
+            "3"
+          ]
+        },
+        "addressNames": {
+          "1": "Princess Margaret Cancer Centre, Toronto, Ontario, Canada"
+        }
+      }
     },
     {
       "id": "17",
@@ -1267,11 +1390,166 @@ button.text-button:hover{color:#124569}
       "design": "Biochemical comparisons of full-length wild-type and R882H DNMT3A examined oligomeric state, DNA binding, and methyltransferase activity.",
       "findings": "R882H favored large, low-activity DNMT3A oligomers and weakened DNA binding. The authors reported dominant-negative inhibition of wild-type activity in biochemical assays.",
       "type": "Research article"
+    },
+    {
+      "id": "41",
+      "doi": "10.1016/j.stem.2020.06.018",
+      "title": "Tissue-Biased Expansion of DNMT3A-Mutant Clones in a Mosaic Individual Is Associated with Conserved Epigenetic Erosion",
+      "journal": "Cell Stem Cell",
+      "year": 2020,
+      "publishedOn": "2020-07-15",
+      "first": "Ayala Tovy",
+      "correspondents": [
+        "sanders",
+        "goodell"
+      ],
+      "design": "Investigators used naturally mosaic DNMT3A R771Q and wild-type cells from one individual to compare clone representation across tissues and mutation burden, DNA methylation, and chromatin in matched cell lines.",
+      "findings": "R771Q cells were enriched in blood relative to nonblood tissues and displayed focal loss of DNA methylation. The paired clones showed no clear increase in overall mutation burden.",
+      "type": "Research article",
+      "equal": "Jaime M. Reyes; Michael C. Gundry; Anna G. Guzman; Carina Rosas",
+      "affiliations": {
+        "goodell": "Stem Cells and Regenerative Medicine Center and Departments of Molecular and Human Genetics and Molecular and Cellular Biology, Baylor College of Medicine"
+      }
+    },
+    {
+      "id": "42",
+      "doi": "10.1038/s41588-020-00710-0",
+      "title": "Cancer therapy shapes the fitness landscape of clonal hematopoiesis",
+      "journal": "Nature Genetics",
+      "year": 2020,
+      "publishedOn": "2020-10-26",
+      "first": "Kelly L. Bolton",
+      "correspondents": [
+        "zehir",
+        "papaemmanuil"
+      ],
+      "design": "The authors used paired tumor and blood sequencing from patients with solid tumors and serial blood samples to examine how treatment and smoking exposures shape clonal hematopoiesis.",
+      "findings": "Radiation, platinum agents, and topoisomerase II inhibitors favored clones with DNA damage response mutations, including TP53, PPM1D, and CHEK2. ASXL1 mutations were enriched in people with a smoking history.",
+      "type": "Research article"
+    },
+    {
+      "id": "43",
+      "doi": "10.1038/s41586-022-04785-z",
+      "title": "The longitudinal dynamics and natural history of clonal haematopoiesis",
+      "journal": "Nature",
+      "year": 2022,
+      "publishedOn": "2022-06-01",
+      "first": "Margarete A. Fabre",
+      "correspondents": [
+        "gerstung",
+        "vassiliou"
+      ],
+      "design": "The study followed 697 clones in 385 older adults over a median of 13 years and reconstructed lineage histories from sequenced hematopoietic colonies.",
+      "findings": "Growth varied by driver mutation. DNMT3A clones tended to expand earlier in life, splicing-factor clones expanded later, and TET2 clones emerged across ages. Faster-growing drivers were associated with higher risk of malignant progression.",
+      "type": "Research article",
+      "equal": "José Guilherme de Almeida",
+      "affiliations": {
+        "vassiliou": "Wellcome Sanger Institute; Cambridge Stem Cell Institute and Department of Haematology, University of Cambridge"
+      }
+    },
+    {
+      "id": "44",
+      "doi": "10.3324/haematol.2025.287443",
+      "title": "Novel and emerging therapeutic strategies for clonal hematopoiesis",
+      "journal": "Haematologica",
+      "year": 2026,
+      "publishedOn": "2025-11-13",
+      "first": "Mohsen Hosseini",
+      "correspondents": [
+        "hosseini"
+      ],
+      "design": "This review surveys the biological rationale and evidence for interventions in clonal hematopoiesis, with attention to patient selection and how risks and benefits vary across groups.",
+      "findings": "The authors discuss anti-inflammatory, metabolic, epigenetic, and signaling approaches, alongside experimental immune and editing strategies. The evidence for clone-directed prevention is still developing.",
+      "type": "Review"
+    },
+    {
+      "id": "45",
+      "doi": "10.1016/j.stem.2026.11.009",
+      "title": "DNMT3A-R882 clonal hematopoiesis alters neutrophil production and function from human hematopoietic stem cells",
+      "journal": "Cell Stem Cell",
+      "year": 2026,
+      "publishedOn": "2026-12-08",
+      "first": "Giovanna Mantica",
+      "correspondents": [
+        "laurenti"
+      ],
+      "design": "The authors used single-cell functional and multi-omic assays to compare mutant and wild-type hematopoietic stem cells from the same people and assessed selected findings in humanized mice.",
+      "findings": "DNMT3A-R882 shifted output toward neutrophils and away from monocytes. Mature mutant neutrophils showed inflammatory transcriptional changes and increased phagocytosis. Carriers also had higher circulating neutrophil counts.",
+      "type": "Research article",
+      "equal": "Aditi Vedi",
+      "note": "Published online as a corrected proof on December 8, 2026. The proof lists a February 4, 2027 issue date."
+    },
+    {
+      "id": "46",
+      "doi": "10.1038/s41580-025-00936-y",
+      "title": "Inflammageing and clonal haematopoiesis interplay and their impact on human disease",
+      "journal": "Nature Reviews Molecular Cell Biology",
+      "year": 2026,
+      "publishedOn": "2026-01-06",
+      "first": "George Hajishengallis",
+      "correspondents": [
+        "hajishengallis"
+      ],
+      "design": "This review brings together mechanistic and clinical evidence on how age-related inflammation interacts with clonal haematopoiesis of indeterminate potential (CHIP).",
+      "findings": "Inflammatory environments can favor some CHIP-mutant stem cells, and mutant progeny can add to inflammation. The review examines this feedback in the context of chronic disease and blood cancer.",
+      "type": "Review"
+    },
+    {
+      "id": "47",
+      "doi": "10.1038/s41586-025-08625-8",
+      "title": "Clonal dynamics and somatic evolution of haematopoiesis in mouse",
+      "journal": "Nature",
+      "year": 2025,
+      "publishedOn": "2025-03-05",
+      "first": "Chiraag D. Kapadia",
+      "correspondents": [
+        "goodell",
+        "nangalia"
+      ],
+      "design": "The study used whole-genome sequencing of 1,845 single-cell-derived colonies and targeted profiling of blood to reconstruct hematopoietic dynamics in young and aged mice.",
+      "findings": "Stem and multipotent progenitor pools were established in development and self-renewed in parallel. Aged mice retained substantial clonal diversity, while expanded clones were more prominent following hematopoietic perturbations.",
+      "type": "Research article",
+      "affiliations": {
+        "goodell": "Department of Molecular and Cellular Biology, Baylor College of Medicine"
+      }
+    },
+    {
+      "id": "48",
+      "doi": "10.1016/j.devcel.2026.11.002",
+      "title": "The clonal landscape of human hematopoiesis throughout life",
+      "journal": "Developmental Cell",
+      "year": 2026,
+      "publishedOn": "2026-11-28",
+      "first": "Laila Barakat Norford",
+      "correspondents": [
+        "sankaran"
+      ],
+      "design": "This review integrates population, longitudinal, and mechanistic studies of how stem cell clones arise and compete from development through older age.",
+      "findings": "The authors connect mutation-specific fitness with aging of the marrow environment and changing stem cell population dynamics. They describe limits of current datasets for estimating individual risk of progression.",
+      "type": "Review",
+      "issueOn": "2026-12-09"
+    },
+    {
+      "id": "49",
+      "doi": "10.1126/science.aay9333",
+      "title": "The evolutionary dynamics and fitness landscape of clonal hematopoiesis",
+      "journal": "Science",
+      "year": 2020,
+      "publishedOn": "2020-03-26",
+      "first": "Caroline J. Watson",
+      "correspondents": [
+        "watson",
+        "blundell"
+      ],
+      "design": "The authors analyzed blood sequencing from about 50,000 people using a model of stem cell mutation, genetic drift, and selection.",
+      "findings": "Positive selection explained the observed expansion patterns. The model estimated fitness differences among recurrent driver variants and how those differences shape clone detection with age.",
+      "type": "Research article",
+      "issueOn": "2020-03-27"
     }
   ],
   "yearRange": "2011–2026",
-  "updatedOn": "2026-12-06",
-  "recentSince": "2026-11-06"
+  "updatedOn": "2026-12-13",
+  "recentSince": "2026-11-13"
 }</script>
 <script>
 'use strict';

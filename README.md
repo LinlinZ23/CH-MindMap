@@ -1,6 +1,6 @@
 # CH-MindMap
 
-An interactive literature map of clonal hematopoiesis and its links to acute myeloid leukemia. The map covers 34 journal articles and 37 corresponding authors from 2011 to 2026, including studies of **DNMT3A**, **TET2**, inflammatory signaling, clonal fitness, and leukemic progression.
+An interactive literature map of clonal hematopoiesis and its links to acute myeloid leukemia. The map covers 43 journal articles and 48 corresponding authors from 2011 to 2026, including studies of **DNMT3A**, **TET2**, inflammatory signaling, clonal fitness, and leukemic progression.
 
 ## Browse the map
 
@@ -16,32 +16,41 @@ Open [CH-MindMap](https://linlinz23.github.io/CH-MindMap/CH-MindMap.html), or op
 
 ## Newly indexed papers
 
-This update adds six research articles and two peer-reviewed reviews.
+This update adds six research articles and three reviews.
 
-- [Clonal hematopoiesis and its progression to myeloid neoplasms: insights into risk, biology, and therapeutic strategies](https://doi.org/10.3324/haematol.2025.287488) · *Haematologica*, 2026
-- [Stromal cell senescence augments haematopoietic cell fitness in clonal haematopoiesis](https://doi.org/10.1038/s41556-026-02025-4) · *Nature Cell Biology*, 2026
-- [Single-cell multi-omics of human clonal hematopoiesis reveals that DNMT3A R882 mutations perturb early progenitor states through selective hypomethylation](https://doi.org/10.1038/s41588-022-01179-9) · *Nature Genetics*, 2022
-- [Systematic Profiling of DNMT3A Variants Reveals Protein Instability Mediated by the DCAF8 E3 Ubiquitin Ligase Adaptor](https://doi.org/10.1158/2159-8290.CD-21-0560) · *Cancer Discovery*, 2022
-- [Alterations to DNMT3A in Hematologic Malignancies](https://doi.org/10.1158/0008-5472.CAN-20-3033) · *Cancer Research*, 2021
-- [Hotspot DNMT3A mutations in clonal hematopoiesis and acute myeloid leukemia sensitize cells to azacytidine via viral mimicry response](https://doi.org/10.1038/s43018-021-00213-9) · *Nature Cancer*, 2021
-- [The R882H DNMT3A hot spot mutation stabilizes the formation of large DNMT3A oligomers with low DNA methyltransferase activity](https://doi.org/10.1074/jbc.RA119.010126) · *Journal of Biological Chemistry*, 2019
-- [Haploinsufficiency for DNA methyltransferase 3A predisposes hematopoietic cells to myeloid malignancies](https://doi.org/10.1172/JCI93041) · *Journal of Clinical Investigation*, 2017
+- [DNMT3A-R882 clonal hematopoiesis alters neutrophil production and function from human hematopoietic stem cells](https://doi.org/10.1016/j.stem.2026.11.009) · *Cell Stem Cell*, 2026
+- [The clonal landscape of human hematopoiesis throughout life](https://doi.org/10.1016/j.devcel.2026.11.002) · *Developmental Cell*, 2026
+- [Inflammageing and clonal haematopoiesis interplay and their impact on human disease](https://doi.org/10.1038/s41580-025-00936-y) · *Nature Reviews Molecular Cell Biology*, 2026
+- [Novel and emerging therapeutic strategies for clonal hematopoiesis](https://doi.org/10.3324/haematol.2025.287443) · *Haematologica*, 2026
+- [Clonal dynamics and somatic evolution of haematopoiesis in mouse](https://doi.org/10.1038/s41586-025-08625-8) · *Nature*, 2025
+- [The longitudinal dynamics and natural history of clonal haematopoiesis](https://doi.org/10.1038/s41586-022-04785-z) · *Nature*, 2022
+- [Cancer therapy shapes the fitness landscape of clonal hematopoiesis](https://doi.org/10.1038/s41588-020-00710-0) · *Nature Genetics*, 2020
+- [Tissue-Biased Expansion of DNMT3A-Mutant Clones in a Mosaic Individual Is Associated with Conserved Epigenetic Erosion](https://doi.org/10.1016/j.stem.2020.06.018) · *Cell Stem Cell*, 2020
+- [The evolutionary dynamics and fitness landscape of clonal hematopoiesis](https://doi.org/10.1126/science.aay9333) · *Science*, 2020
 
 ## Newest articles
 
-No papers in the collection were published online from November 6 through December 6, 2026. The most recently published paper in the map is summarized below.
+Two papers were first published online from November 13 through December 13, 2026. The map highlights both.
 
-### Neutrophil-derived S100A8/A9 is associated with inflammation that supports Dnmt3a-mutant hematopoiesis
+### DNMT3A-R882 clonal hematopoiesis alters neutrophil production and function from human hematopoietic stem cells
 
-- **Publication date** · October 8, 2026, online ahead of print
-- **Authors** · Jayna J. Mistry, Natalie R. Fournier, Griffin J. Nye, Rongbao Zhao, Amit Verma, and Jennifer J. Trowbridge (corresponding author)
-- **Journal** · *Haematologica*. [Article DOI](https://doi.org/10.3324/haematol.2026.301476)
-- **Abstract summary** · The advance publication has no standalone abstract. Using a mouse transplantation model and bone marrow cell assays, the authors examined how neutrophil-derived S100A8/A9 contributes to inflammatory signals that may favor Dnmt3a-mutant hematopoiesis.
-- **Key findings** · Bone marrow from mice with mutant hematopoiesis showed elevated neutrophil-associated S100A8/A9. In mutant cultures, inhibiting S100A8/A9 signaling reduced TNFα and IL-6 production. The results support a role for neutrophils in shaping the inflammatory environment of the mutant clone.
+- **Publication date** · December 8, 2026, online ahead of the February 2027 issue
+- **Authors** · Giovanna Mantica, Aditi Vedi, Amos Tuval, Hector Huerga Encabo, Daniel Hayler, Aleksandra Krzywon, Emily Mitchell, William G. Dunn, Tamir Biezuner, Hugo P. Bastos, Yuran Wang, Giulia Rinaldi, Matthew Williams, Kendig Sham, Antonella Santoro, Joe Lee, Nick Williams, Anthony Y. K. C. Ng, Reiner Schulte, Adi Danin, Noa Chapal, Yoni Moskovitz, Laura Magnani, Andrea Arruda, Edoardo Fiorillo, Valeria Orrù, Michele Marongiu, Eoin McKinney, Francesco Cucca, Matthew Collin, Mark Minden, Andrew Conway Morris, Pedro M. Quiros, Milka Sarris, Peter Campbell, George S. Vassiliou, Margarete A. Fabre, Jyoti Nangalia, Dominique Bonnet, Liran Shlush, and Elisa Laurenti (corresponding author)
+- **Journal** · *Cell Stem Cell*. [Article DOI](https://doi.org/10.1016/j.stem.2026.11.009)
+- **Abstract summary** · The study compared DNMT3A-R882 mutant and wild-type stem cells from the same individuals to determine how the mutation affects production and function of mature immune cells. It combined single-cell profiling and functional assays with validation in humanized mice.
+- **Key findings** · DNMT3A-R882 shifted output toward neutrophils and away from monocytes. Mature mutant neutrophils showed inflammatory transcriptional changes and increased phagocytosis. Carriers also had higher circulating neutrophil counts.
+
+### The clonal landscape of human hematopoiesis throughout life
+
+- **Publication date** · November 28, 2026 online, December 9, 2026 issue
+- **Authors** · Laila Barakat Norford and Vijay G. Sankaran (corresponding author)
+- **Journal** · *Developmental Cell*. [Article DOI](https://doi.org/10.1016/j.devcel.2026.11.002)
+- **Abstract summary** · The review follows how blood stem cell clones compete across the lifespan, considering both inherited and acquired features of the cells and age-related changes in their environment.
+- **Key findings** · The authors connect mutation-specific fitness with aging of the marrow environment and changing stem cell population dynamics. They describe limits of current datasets for estimating individual risk of progression.
 
 ## Scope and sources
 
-The map uses publication-time affiliations and journal issue years where available. A paper with joint correspondence appears under each named corresponding author and counts once toward the article total. The corpus includes the peer-reviewed 2026 advance publication by Mistry and colleagues. A related 2014 meeting abstract is linked from the DOT1L article. Duplicate copies and background research reports are excluded from the journal article count.
+The map uses publication-time affiliations and journal issue years where available. A paper with joint correspondence appears under each named corresponding author and counts once toward the article total. Advance publications are grouped under their online publication year until the assigned issue is published. The one-month highlights always use the first online publication date. A related 2014 meeting abstract is linked from the DOT1L article. Duplicate copies and background research reports are excluded from the journal article count.
 
 Article cards paraphrase findings and link to the original papers through their DOIs. The site consists of one self-contained HTML file with embedded data, styles, and JavaScript.
 
