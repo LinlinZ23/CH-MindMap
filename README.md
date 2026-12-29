@@ -61,7 +61,7 @@ Article cards paraphrase findings and link to the original papers through their 
 
 ## Reuse the Biology Mindmap Construction skill
 
-The [v0.2.0 skill](skills/biology-mindmap-construction/SKILL.md) is included for readers who want to build a literature map from their own papers.
+The [v0.3.0 skill](skills/biology-mindmap-construction/SKILL.md) is included for readers who want to build a literature map from their own papers.
 
 > Use $skill-installer to install https://github.com/LinlinZ23/CH-MindMap/tree/main/skills/biology-mindmap-construction.
 
