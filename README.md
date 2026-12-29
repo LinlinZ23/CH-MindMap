@@ -1,6 +1,6 @@
 # CH-MindMap
 
-An interactive literature map of clonal hematopoiesis and its links to acute myeloid leukemia. The map covers 43 journal articles and 48 corresponding authors from 2011 to 2026, including studies of **DNMT3A**, **TET2**, inflammatory signaling, clonal fitness, and leukemic progression.
+An interactive literature map of clonal hematopoiesis and its links to acute myeloid leukemia. The map covers 49 journal articles and 53 corresponding authors from 2011 to 2026, including studies of **DNMT3A**, **TET2**, inflammatory signaling, clonal fitness, and leukemic progression.
 
 ## Browse the map
 
@@ -16,21 +16,26 @@ Open [CH-MindMap](https://linlinz23.github.io/CH-MindMap/CH-MindMap.html), or op
 
 ## Newly indexed papers
 
-This update adds six research articles and three reviews.
+This update adds six research papers.
 
-- [DNMT3A-R882 clonal hematopoiesis alters neutrophil production and function from human hematopoietic stem cells](https://doi.org/10.1016/j.stem.2026.11.009) · *Cell Stem Cell*, 2026
-- [The clonal landscape of human hematopoiesis throughout life](https://doi.org/10.1016/j.devcel.2026.11.002) · *Developmental Cell*, 2026
-- [Inflammageing and clonal haematopoiesis interplay and their impact on human disease](https://doi.org/10.1038/s41580-025-00936-y) · *Nature Reviews Molecular Cell Biology*, 2026
-- [Novel and emerging therapeutic strategies for clonal hematopoiesis](https://doi.org/10.3324/haematol.2025.287443) · *Haematologica*, 2026
-- [Clonal dynamics and somatic evolution of haematopoiesis in mouse](https://doi.org/10.1038/s41586-025-08625-8) · *Nature*, 2025
-- [The longitudinal dynamics and natural history of clonal haematopoiesis](https://doi.org/10.1038/s41586-022-04785-z) · *Nature*, 2022
-- [Cancer therapy shapes the fitness landscape of clonal hematopoiesis](https://doi.org/10.1038/s41588-020-00710-0) · *Nature Genetics*, 2020
-- [Tissue-Biased Expansion of DNMT3A-Mutant Clones in a Mosaic Individual Is Associated with Conserved Epigenetic Erosion](https://doi.org/10.1016/j.stem.2020.06.018) · *Cell Stem Cell*, 2020
-- [The evolutionary dynamics and fitness landscape of clonal hematopoiesis](https://doi.org/10.1126/science.aay9333) · *Science*, 2020
+- [Deep mutational scanning of DNMT3A reveals a self-assembly safeguard](https://doi.org/10.1038/s41589-026-02412-w) · *Nature Chemical Biology*, 2026
+- [Inflammatory signals from fatty bone marrow support DNMT3A driven clonal hematopoiesis](https://doi.org/10.1038/s41467-023-36906-1) · *Nature Communications*, 2023
+- [Txnip Enhances Fitness of Dnmt3a-Mutant Hematopoietic Stem Cells via p21](https://doi.org/10.1158/2643-3230.BCD-21-0132) · *Blood Cancer Discovery*, 2022
+- [Aged healthy mice acquire clonal hematopoiesis mutations](https://doi.org/10.1182/blood.2021014235) · *Blood*, 2022
+- [Dnmt3a regulates myeloproliferation and liver-specific expansion of hematopoietic stem and progenitor cells](https://doi.org/10.1038/leu.2015.358) · *Leukemia*, 2016
+- [Identification of pre-leukaemic haematopoietic stem cells in acute leukaemia](https://doi.org/10.1038/nature13038) · *Nature*, 2014
 
 ## Newest articles
 
-Two papers were first published online from November 13 through December 13, 2026. The map highlights both.
+Three papers were first published online from November 28 through December 28, 2026. The map highlights all three.
+
+### Deep mutational scanning of DNMT3A reveals a self-assembly safeguard
+
+- **Publication date** · December 22, 2026, online ahead of print
+- **Authors** · Emma M. Garcia, Olivia R. Lavidor, Shaunak Raval, Nicholas Z. Lue, Mrinal Shekhar, Jessica K. Liang, Maeve McFadden, Derek D. Hwang, Marcanthony U. Zepeda, Luke W. Chen, Steven A. Carr, Malvina Papanastasiou, and Brian B. Liau (corresponding author)
+- **Journal** · *Nature Chemical Biology*. [Article DOI](https://doi.org/10.1038/s41589-026-02412-w)
+- **Abstract summary** · The authors compared mutation effects across wild-type and R882H DNMT3A and used structural and biochemical experiments to identify the molecular basis of excessive protein assembly.
+- **Key findings** · R882 normally restrains excessive self-assembly at the central dimer interface through its positive charge. The R882H substitution favored larger, low-activity assemblies, and selected compensatory substitutions restored tetramer formation and activity.
 
 ### DNMT3A-R882 clonal hematopoiesis alters neutrophil production and function from human hematopoietic stem cells
 

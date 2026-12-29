@@ -726,6 +726,52 @@ button.text-button:hover{color:#124569}
       "lat": 52.2,
       "lon": 0.12,
       "country": "United Kingdom"
+    },
+    {
+      "id": "dick",
+      "name": "John E. Dick",
+      "city": "Toronto, ON, Canada",
+      "affiliation": "Princess Margaret Cancer Centre, University Health Network; Department of Molecular Genetics, University of Toronto",
+      "lat": 43.66,
+      "lon": -79.39,
+      "country": "Canada"
+    },
+    {
+      "id": "shlush",
+      "name": "Liran I. Shlush",
+      "city": "Rehovot, Israel",
+      "affiliation": "Department of Molecular Cell Biology, Weizmann Institute of Science; Rambam Health Care Campus, Haifa",
+      "lat": 31.9,
+      "lon": 34.81,
+      "country": "Israel"
+    },
+    {
+      "id": "jacobsen",
+      "name": "Sten Eirik W. Jacobsen",
+      "city": "Stockholm, Sweden",
+      "affiliation": "Center for Hematology and Regenerative Medicine, Karolinska Institutet; Karolinska University Hospital; University of Oxford",
+      "lat": 59.22,
+      "lon": 17.94,
+      "country": "Sweden"
+    },
+    {
+      "id": "woll",
+      "name": "Petter S. Woll",
+      "city": "Stockholm, Sweden",
+      "affiliation": "Center for Hematology and Regenerative Medicine and Department of Cell and Molecular Biology, Karolinska Institutet",
+      "lat": 59.22,
+      "lon": 17.94,
+      "country": "Sweden"
+    },
+    {
+      "id": "liau",
+      "name": "Brian B. Liau",
+      "city": "Cambridge, MA, USA",
+      "affiliation": "Department of Chemistry and Chemical Biology, Harvard University; Broad Institute of MIT and Harvard",
+      "lat": 42.38,
+      "lon": -71.11,
+      "country": "United States",
+      "usRegion": "Northeast"
     }
   ],
   "papers": [
@@ -1545,11 +1591,154 @@ button.text-button:hover{color:#124569}
       "findings": "Positive selection explained the observed expansion patterns. The model estimated fitness differences among recurrent driver variants and how those differences shape clone detection with age.",
       "type": "Research article",
       "issueOn": "2020-03-27"
+    },
+    {
+      "id": "50",
+      "doi": "10.1038/nature13038",
+      "title": "Identification of pre-leukaemic haematopoietic stem cells in acute leukaemia",
+      "journal": "Nature",
+      "year": 2014,
+      "publishedOn": "2014-02-12",
+      "first": "Liran I. Shlush",
+      "correspondents": [
+        "dick"
+      ],
+      "design": "The study separated stem, progenitor and mature blood-cell fractions from AML patients, sequenced recurrent mutations and tested the repopulating activity of purified populations in xenografts.",
+      "findings": "DNMT3A-mutant stem cells could lack the NPM1 mutation found in AML blasts, repopulate multiple lineages and persist after chemotherapy. These observations support an early pre-leukaemic stage of AML evolution.",
+      "type": "Research article",
+      "equal": "Sasan Zandi",
+      "roleEvidence": {
+        "firstAuthorId": "shlush",
+        "laterPaperId": "54",
+        "bylineCorrespondents": [
+          "dick"
+        ],
+        "firstAddressIds": [
+          "1"
+        ],
+        "correspondentAddressIds": {
+          "dick": [
+            "1",
+            "8"
+          ]
+        },
+        "addressNames": {
+          "1": "Princess Margaret Cancer Centre, University Health Network, Toronto"
+        }
+      }
+    },
+    {
+      "id": "51",
+      "doi": "10.1038/leu.2015.358",
+      "title": "Dnmt3a regulates myeloproliferation and liver-specific expansion of hematopoietic stem and progenitor cells",
+      "journal": "Leukemia",
+      "year": 2016,
+      "publishedOn": "2016-01-26",
+      "first": "Olga A. Guryanova",
+      "correspondents": [
+        "mukherjee",
+        "levine"
+      ],
+      "design": "Conditional Dnmt3a deletion in mice, transplantation, homing experiments and transcriptional and methylation profiling were used to study hematopoietic transformation and tissue distribution.",
+      "findings": "Dnmt3a deletion produced a lethal MDS/MPN-like phenotype with liver enlargement, expansion of hematopoietic progenitors in liver and increased hepatic homing. The phenotype was transplantable.",
+      "type": "Research article",
+      "affiliations": {
+        "levine": "Human Oncology and Pathogenesis Program; Leukemia Service; Center for Epigenetics Research, Memorial Sloan Kettering Cancer Center",
+        "mukherjee": "Department of Medicine, Irving Cancer Research Center, Columbia University"
+      },
+      "note": "An accepted-article preview was posted December 29, 2015; the version of record was published online January 26, 2016.",
+      "roleEvidence": {
+        "firstAuthorId": "guryanova",
+        "laterPaperId": "36",
+        "bylineCorrespondents": [
+          "mukherjee",
+          "levine"
+        ],
+        "firstAddressIds": [
+          "1"
+        ],
+        "correspondentAddressIds": {
+          "mukherjee": [
+            "2"
+          ],
+          "levine": [
+            "1",
+            "4",
+            "7"
+          ]
+        },
+        "addressNames": {
+          "1": "Human Oncology and Pathogenesis Program, Memorial Sloan Kettering Cancer Center, New York"
+        }
+      }
+    },
+    {
+      "id": "52",
+      "doi": "10.1158/2643-3230.BCD-21-0132",
+      "title": "Txnip Enhances Fitness of Dnmt3a-Mutant Hematopoietic Stem Cells via p21",
+      "journal": "Blood Cancer Discovery",
+      "year": 2022,
+      "publishedOn": "2022-04-08",
+      "first": "Christine R. Zhang",
+      "correspondents": [
+        "challen"
+      ],
+      "design": "Mouse HSC competition under interferon-gamma stress was combined with epigenetic and expression analyses and functional genetic rescue experiments.",
+      "findings": "Reduced methylation and increased Txnip expression promoted p53 stabilization and p21 expression in Dnmt3a-mutant HSCs. Increased quiescence and resistance to inflammatory apoptosis supported their competitive fitness.",
+      "type": "Research article"
+    },
+    {
+      "id": "53",
+      "doi": "10.1182/blood.2021014235",
+      "title": "Aged healthy mice acquire clonal hematopoiesis mutations",
+      "journal": "Blood",
+      "year": 2022,
+      "publishedOn": "2021-10-19",
+      "first": "Desmond Wai Loon Chin",
+      "correspondents": [
+        "jacobsen",
+        "woll"
+      ],
+      "design": "Sensitive targeted sequencing and droplet digital PCR were used to investigate CH-associated mutations in aged wild-type mice and recipients of transplanted aged bone marrow.",
+      "findings": "Rare spontaneous mutations in CH-associated genes, including Trp53 and Tet2, were detected in aged mice. Some clones expanded following transplantation, supporting the use of mice to investigate selection under hematopoietic stress.",
+      "type": "Research letter",
+      "equal": "Tetsuichi Yoshizato"
+    },
+    {
+      "id": "54",
+      "doi": "10.1038/s41467-023-36906-1",
+      "title": "Inflammatory signals from fatty bone marrow support DNMT3A driven clonal hematopoiesis",
+      "journal": "Nature Communications",
+      "year": 2023,
+      "publishedOn": "2023-04-12",
+      "first": "N. Zioni",
+      "correspondents": [
+        "shlush"
+      ],
+      "design": "Two fatty marrow mouse models, human and murine DNMT3A-mutant cells, single-cell RNA sequencing and cytokine blocking experiments examined effects of marrow adiposity.",
+      "findings": "Adipocyte-rich marrow enhanced the fitness of DNMT3A-mutant HSCs. Increased IL-6 and inflammatory signaling accompanied the advantage, and IL-6 neutralization diminished it in the experimental models.",
+      "type": "Research article"
+    },
+    {
+      "id": "55",
+      "doi": "10.1038/s41589-026-02412-w",
+      "title": "Deep mutational scanning of DNMT3A reveals a self-assembly safeguard",
+      "journal": "Nature Chemical Biology",
+      "year": 2026,
+      "publishedOn": "2026-12-22",
+      "first": "Emma M. Garcia",
+      "correspondents": [
+        "liau"
+      ],
+      "design": "Paired saturation mutagenesis screens of wild-type and R882H DNMT3A were integrated with biochemical activity and oligomerization assays and hydrogen–deuterium exchange mass spectrometry.",
+      "findings": "R882 normally restrains excessive self-assembly at the central dimer interface through its positive charge. The R882H substitution favored larger, low-activity assemblies, and selected compensatory substitutions restored tetramer formation and activity.",
+      "type": "Research article",
+      "note": "Published online on December 22, 2026."
     }
   ],
   "yearRange": "2011–2026",
-  "updatedOn": "2026-12-13",
-  "recentSince": "2026-11-13"
+  "updatedOn": "2026-12-28",
+  "recentSince": "2026-11-28"
 }</script>
 <script>
 'use strict';
