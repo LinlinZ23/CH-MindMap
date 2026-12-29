@@ -1,16 +1,16 @@
 # CH-MindMap
 
-An interactive literature map of clonal hematopoiesis and its links to acute myeloid leukemia. The map covers 49 journal articles and 53 corresponding authors from 2011 to 2026, including studies of **DNMT3A**, **TET2**, inflammatory signaling, clonal fitness, and leukemic progression.
+An interactive literature map of clonal hematopoiesis and its links to acute myeloid leukemia. The map covers 49 journal articles and 53 corresponding authors from 2011 to 2026, of whom 39 have at least one first-corresponding-author paper in the collection, including studies of **DNMT3A**, **TET2**, inflammatory signaling, clonal fitness, and leukemic progression.
 
 ## Browse the map
 
 Open [CH-MindMap](https://linlinz23.github.io/CH-MindMap/CH-MindMap.html), or open [`CH-MindMap.html`](CH-MindMap.html) locally in a web browser.
 
-- Expand a corresponding author's branch to browse papers from oldest to newest. Zoom out to see more columns, ordered west to east from the U.S. to Japan. The mapped U.S. regions begin with the South, then the Midwest and Northeast. Within each column, authors are ordered by longitude, then north to south when longitudes tie. **Fit map** adapts the layout to the screen.
+- Expand a corresponding author's branch to browse their first-corresponding-author papers from oldest to newest. Each article is assigned to the first corresponding author in the published byline. Authors who only appear as co-correspondents remain visible with a count of zero. Zoom out to see more columns, ordered west to east from the U.S. to Japan. The mapped U.S. regions begin with the South, then the Midwest and Northeast. Within each column, authors are ordered by longitude, then north to south when longitudes tie. **Fit map** adapts the layout to the screen.
 - Search by author, institution, location, year, title, journal, DOI, gene, or a term from the study summary. Try `Trowbridge 2022`, `TET2 IL-1`, or `metformin`.
-- Follow a teal **Co-corresponding** link to the same article under a collaborator's branch. The **Collaborations** view lists each author pair, its shared papers, and a filter by author.
-- Dashed amber arrows connect earlier first authorship to later correspondence when the earlier paper lists a shared affiliation. If several corresponding authors qualify, the arrow starts under the one listed last in the byline. In **Collapse all**, the arrows run between author headings, and the role shortcut above the map still opens the linked articles.
-- Use the **Research timeline** to browse findings by year. Each author branch and the **Publication summary by PI** table show the number of corresponding-author papers in the map and the latest mapped year.
+- Follow a teal **Co-corresponding** link to a collaborator's author node. The **Collaborations** view lists each author pair, its shared papers, and a filter by author.
+- Dashed amber arrows connect earlier first authorship to later correspondence when the earlier paper lists a shared affiliation. If several corresponding authors qualify, the arrow starts at the one listed last in the byline. A co-correspondent's arrow starts at their author heading. In **Collapse all**, the arrows run between author headings, and the role shortcut above the map still opens the linked articles.
+- Use the **Research timeline** to browse findings by year. Each author branch and the **Publication summary by PI** table show the number of first-corresponding-author papers in the map and the latest year of those papers.
 - Open **Article content** to see the study design, findings, author affiliations, and publisher link.
 - Open the **Article index** to browse one list of publisher links.
 
@@ -55,7 +55,7 @@ Three papers were first published online from November 28 through December 28, 2
 
 ## Scope and sources
 
-The map uses publication-time affiliations and journal issue years where available. A paper with joint correspondence appears under each named corresponding author and counts once toward the article total. Advance publications are grouped under their online publication year until the assigned issue is published. The one-month highlights always use the first online publication date. A related 2014 meeting abstract is linked from the DOT1L article. Duplicate copies and background research reports are excluded from the journal article count.
+The map uses publication-time affiliations and journal issue years where available. A paper with joint correspondence appears under the first corresponding author in the published author byline. Complete corresponding-author lists remain available in article details and the collaboration view. Advance publications are grouped under their online publication year until the assigned issue is published. The one-month highlights always use the first online publication date. A related 2014 meeting abstract is linked from the DOT1L article. Duplicate copies and background research reports are excluded from the journal article count.
 
 Article cards paraphrase findings and link to the original papers through their DOIs. The site consists of one self-contained HTML file with embedded data, styles, and JavaScript.
 

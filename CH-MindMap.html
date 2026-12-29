@@ -144,7 +144,7 @@ button.text-button:hover{color:#124569}
 <body>
 <header>
   <h1>Clonal Hematopoiesis</h1>
-  <p>Literature mind map by corresponding author and publication year</p>
+  <p>Literature mind map by first corresponding author and publication year</p>
   <div class="counts" id="counts" role="status"></div>
 </header>
 <main id="author-map">
@@ -209,29 +209,35 @@ button.text-button:hover{color:#124569}
   </section>
   <section class="map-section" id="pi-summary" aria-labelledby="pi-summary-title">
     <h2 id="pi-summary-title">Publication summary by PI</h2>
-    <p class="section-description">Counts and latest years reflect corresponding-author papers in this collection.</p>
+    <p class="section-description">Counts and latest years reflect first-corresponding-author papers in this collection. All corresponding authors are listed, including collaborators with zero first-corresponding-author papers.</p>
     <div class="table-frame" tabindex="0" role="region" aria-labelledby="pi-summary-title">
       <table class="pi-table" aria-labelledby="pi-summary-title">
-        <thead><tr><th scope="col">Corresponding author</th><th scope="col">Articles</th><th scope="col">Latest year</th><th scope="col">Publications</th></tr></thead>
+        <thead><tr><th scope="col">Corresponding author</th><th scope="col">First-corresponding articles</th><th scope="col">Latest year</th><th scope="col">Publications</th></tr></thead>
         <tbody id="pi-rows"></tbody>
       </table>
     </div>
   </section>
   <details class="notes">
     <summary>Scope and layout</summary>
-    <p>Branches are grouped by publication-time geography, then corresponding author and journal issue year. Advance publications use their online publication year until assigned to a published issue. Jointly corresponding articles appear under each named correspondent and count once in search results.</p>
+    <p>Branches are grouped by publication-time geography, then corresponding author and journal issue year. Advance publications use their online publication year until assigned to a published issue. Each article appears once under the first corresponding author in the published author byline. Other corresponding authors remain visible as collaborator nodes and in the article details and collaboration table.</p>
     <p>Geographic columns start with the United States and run west to east according to the westernmost mapped affiliation in each country or U.S. region. Within each column, authors are ordered by longitude, then by latitude from north to south when longitudes tie.</p>
     <p>The map retains previously indexed articles and incorporates new papers from the project folder. The corpus includes selected peer-reviewed reviews. Duplicate copies and background reports are excluded. The 2014 Blood meeting abstract is linked from the related journal article.</p>
-    <p>Teal article links jump between placements of the same jointly corresponding paper. The collaboration table groups shared papers by author pair. Dashed amber arrows remain visible as links between author headings when branches are collapsed and trace first authorship to later correspondence when the first author and the source correspondent share an affiliation listed on the earlier paper. If several qualify, the link is shown under the corresponding author listed last in the earlier paper’s byline. Shared affiliations document authorship roles and institutional ties.</p>
+    <p>Teal article links jump to the co-corresponding author’s node. The collaboration table groups shared papers by author pair. Dashed amber arrows remain visible as links between author headings when branches are collapsed and trace first authorship to later correspondence when the first author and the source correspondent share an affiliation listed on the earlier paper. If several qualify, the arrow starts at the eligible corresponding author listed last in the earlier paper’s byline. When that author is a co-correspondent, the arrow starts at their author heading. Shared affiliations document authorship roles and institutional ties.</p>
     <p>Recent highlights use the first online publication date during the month ending on the map update date. Article cards give paraphrased findings and link to the DOI.</p>
   </details>
   <details class="notes">
     <summary>Article index</summary>
     <ul>
       <li><a href="https://doi.org/10.3324/haematol.2025.287488">Clonal hematopoiesis and its progression to myeloid neoplasms: insights into risk, biology, and therapeutic strategies</a> <span>(J. Scott Beeler · Haematologica, 2026)</span></li>
+      <li><a href="https://doi.org/10.1038/s41589-026-02412-w">Deep mutational scanning of DNMT3A reveals a self-assembly safeguard</a> <span>(Emma M. Garcia · Nature Chemical Biology, 2026)</span></li>
+      <li><a href="https://doi.org/10.1016/j.stem.2026.11.009">DNMT3A-R882 clonal hematopoiesis alters neutrophil production and function from human hematopoietic stem cells</a> <span>(Giovanna Mantica · Cell Stem Cell, 2026)</span></li>
       <li><a href="https://doi.org/10.1158/2643-3230.BCD-25-0070">Human TET2-Mutant Clonal Hematopoiesis Expansion Is Driven by Distinct Inflammatory Signaling Responses in Stem Cells Versus Myeloid Progeny</a> <span>(Hector Huerga Encabo · Blood Cancer Discovery, 2026)</span></li>
+      <li><a href="https://doi.org/10.1038/s41580-025-00936-y">Inflammageing and clonal haematopoiesis interplay and their impact on human disease</a> <span>(George Hajishengallis · Nature Reviews Molecular Cell Biology, 2026)</span></li>
       <li><a href="https://doi.org/10.3324/haematol.2026.301476">Neutrophil-derived S100A8/A9 is associated with inflammation that supports Dnmt3a-mutant hematopoiesis</a> <span>(Jayna J. Mistry · Haematologica, 2026)</span></li>
+      <li><a href="https://doi.org/10.3324/haematol.2025.287443">Novel and emerging therapeutic strategies for clonal hematopoiesis</a> <span>(Mohsen Hosseini · Haematologica, 2026)</span></li>
       <li><a href="https://doi.org/10.1038/s41556-026-02025-4">Stromal cell senescence augments haematopoietic cell fitness in clonal haematopoiesis</a> <span>(Jayna J. Mistry · Nature Cell Biology, 2026)</span></li>
+      <li><a href="https://doi.org/10.1016/j.devcel.2026.11.002">The clonal landscape of human hematopoiesis throughout life</a> <span>(Laila Barakat Norford · Developmental Cell, 2026)</span></li>
+      <li><a href="https://doi.org/10.1038/s41586-025-08625-8">Clonal dynamics and somatic evolution of haematopoiesis in mouse</a> <span>(Chiraag D. Kapadia · Nature, 2025)</span></li>
       <li><a href="https://doi.org/10.1038/s41467-025-57238-2">Elevated mitochondrial membrane potential is a therapeutic vulnerability in Dnmt3a-mutant clonal hematopoiesis</a> <span>(Kira A. Young · Nature Communications, 2025)</span></li>
       <li><a href="https://doi.org/10.1038/s41586-025-08871-w">Metformin reduces the competitive advantage of Dnmt3aᴿ⁸⁷⁸ᴴ HSPCs</a> <span>(Mohsen Hosseini · Nature, 2025)</span></li>
       <li><a href="https://doi.org/10.1038/s41586-025-08980-6">Mitochondrial metabolism sustains DNMT3A-R882-mutant clonal haematopoiesis</a> <span>(Malgorzata Gozdecka · Nature, 2025)</span></li>
@@ -239,14 +245,21 @@ button.text-button:hover{color:#124569}
       <li><a href="https://doi.org/10.1158/2159-8290.CD-23-1092">CRISPR Dependency Screens in Primary Hematopoietic Stem Cells Identify KDM3B as a Genotype-specific Vulnerability in IDH2- and TET2-mutant Cells</a> <span>(Michael R. Waarts · Cancer Discovery, 2024)</span></li>
       <li><a href="https://doi.org/10.1016/j.stem.2024.05.010">Selective advantage of mutant stem cells in human clonal hematopoiesis is associated with attenuated response to inflammation and aging</a> <span>(Niels Asger Jakobsen · Cell Stem Cell, 2024)</span></li>
       <li><a href="https://doi.org/10.1182/blood.2022016835">Aging drives Tet2+/− clonal hematopoiesis via IL-1 signaling</a> <span>(Francisco Caiado · Blood, 2023)</span></li>
+      <li><a href="https://doi.org/10.1038/s41467-023-36906-1">Inflammatory signals from fatty bone marrow support DNMT3A driven clonal hematopoiesis</a> <span>(N. Zioni · Nature Communications, 2023)</span></li>
+      <li><a href="https://doi.org/10.1182/blood.2021014235">Aged healthy mice acquire clonal hematopoiesis mutations</a> <span>(Desmond Wai Loon Chin · Blood, 2022)</span></li>
       <li><a href="https://doi.org/10.1182/bloodadvances.2022006968">Cell origin–dependent cooperativity of mutant Dnmt3a and Npm1 in clonal hematopoiesis and myeloid malignancy</a> <span>(Jennifer M. SanMiguel · Blood Advances, 2022)</span></li>
       <li><a href="https://doi.org/10.1158/2159-8290.CD-22-0086">Distinct Tumor Necrosis Factor Alpha Receptors Dictate Stem Cell Fitness versus Lineage Output in Dnmt3a-Mutant Clonal Hematopoiesis</a> <span>(Jennifer M. SanMiguel · Cancer Discovery, 2022)</span></li>
       <li><a href="https://doi.org/10.1038/s41588-022-01179-9">Single-cell multi-omics of human clonal hematopoiesis reveals that DNMT3A R882 mutations perturb early progenitor states through selective hypomethylation</a> <span>(Anna S. Nam · Nature Genetics, 2022)</span></li>
       <li><a href="https://doi.org/10.1158/2159-8290.CD-21-0560">Systematic Profiling of DNMT3A Variants Reveals Protein Instability Mediated by the DCAF8 E3 Ubiquitin Ligase Adaptor</a> <span>(Yung-Hsin Huang · Cancer Discovery, 2022)</span></li>
+      <li><a href="https://doi.org/10.1038/s41586-022-04785-z">The longitudinal dynamics and natural history of clonal haematopoiesis</a> <span>(Margarete A. Fabre · Nature, 2022)</span></li>
+      <li><a href="https://doi.org/10.1158/2643-3230.BCD-21-0132">Txnip Enhances Fitness of Dnmt3a-Mutant Hematopoietic Stem Cells via p21</a> <span>(Christine R. Zhang · Blood Cancer Discovery, 2022)</span></li>
       <li><a href="https://doi.org/10.1158/0008-5472.CAN-20-3033">Alterations to DNMT3A in Hematologic Malignancies</a> <span>(Kartika Venugopal · Cancer Research, 2021)</span></li>
       <li><a href="https://doi.org/10.1016/j.stem.2021.03.002">Chronic infection drives Dnmt3a-loss-of-function clonal hematopoiesis via IFNγ signaling</a> <span>(Daniel Hormaechea-Agulla · Cell Stem Cell, 2021)</span></li>
       <li><a href="https://doi.org/10.1038/s43018-021-00213-9">Hotspot DNMT3A mutations in clonal hematopoiesis and acute myeloid leukemia sensitize cells to azacytidine via viral mimicry response</a> <span>(Marina Scheller · Nature Cancer, 2021)</span></li>
       <li><a href="https://doi.org/10.1038/s41420-021-00697-5">Oridonin inhibits DNMT3A R882 mutation-driven clonal hematopoiesis and leukemia by inducing apoptosis and necroptosis</a> <span>(Min Liao · Cell Death Discovery, 2021)</span></li>
+      <li><a href="https://doi.org/10.1038/s41588-020-00710-0">Cancer therapy shapes the fitness landscape of clonal hematopoiesis</a> <span>(Kelly L. Bolton · Nature Genetics, 2020)</span></li>
+      <li><a href="https://doi.org/10.1126/science.aay9333">The evolutionary dynamics and fitness landscape of clonal hematopoiesis</a> <span>(Caroline J. Watson · Science, 2020)</span></li>
+      <li><a href="https://doi.org/10.1016/j.stem.2020.06.018">Tissue-Biased Expansion of DNMT3A-Mutant Clones in a Mosaic Individual Is Associated with Conserved Epigenetic Erosion</a> <span>(Ayala Tovy · Cell Stem Cell, 2020)</span></li>
       <li><a href="https://doi.org/10.3324/haematol.2018.215269">Clonal hematopoiesis and risk of acute myeloid leukemia</a> <span>(Andrew L. Young · Haematologica, 2019)</span></li>
       <li><a href="https://doi.org/10.1038/s41375-018-0368-6">Sequentially inducible mouse models reveal that Npm1 mutation causes malignant transformation of Dnmt3a-mutant clonal hematopoiesis</a> <span>(Matthew A. Loberg · Leukemia, 2019)</span></li>
       <li><a href="https://doi.org/10.1074/jbc.RA119.010126">The R882H DNMT3A hot spot mutation stabilizes the formation of large DNMT3A oligomers with low DNA methyltransferase activity</a> <span>(Tuong-Vi Nguyen · Journal of Biological Chemistry, 2019)</span></li>
@@ -257,8 +270,10 @@ button.text-button:hover{color:#124569}
       <li><a href="https://doi.org/10.1016/j.celrep.2016.09.079">A CRISPR Dropout Screen Identifies Genetic Vulnerabilities and Therapeutic Targets in Acute Myeloid Leukemia</a> <span>(Konstantinos Tzelepis · Cell Reports, 2016)</span></li>
       <li><a href="https://doi.org/10.1038/nm.4210">DNMT3A mutations promote anthracycline resistance in acute myeloid leukemia via impaired nucleosome remodeling</a> <span>(Olga A. Guryanova · Nature Medicine, 2016)</span></li>
       <li><a href="https://doi.org/10.1038/ncomms10924">DNMT3A R882 mutants interact with polycomb proteins to block haematopoietic stem and leukaemic cell differentiation</a> <span>(Junji Koya · Nature Communications, 2016)</span></li>
+      <li><a href="https://doi.org/10.1038/leu.2015.358">Dnmt3a regulates myeloproliferation and liver-specific expansion of hematopoietic stem and progenitor cells</a> <span>(Olga A. Guryanova · Leukemia, 2016)</span></li>
       <li><a href="https://doi.org/10.1182/blood-2015-11-684225">DOT1L as a therapeutic target for the treatment of DNMT3A-mutant acute myeloid leukemia</a> <span>(Rachel E. Rau · Blood, 2016)</span></li>
       <li><a href="https://doi.org/10.1016/j.ccell.2016.05.008">Epigenetic Perturbations by Arg882-Mutated DNMT3A Potentiate Aberrant Stem Cell Gene-Expression Program and Acute Leukemia Development</a> <span>(Rui Lu · Cancer Cell, 2016)</span></li>
+      <li><a href="https://doi.org/10.1038/nature13038">Identification of pre-leukaemic haematopoietic stem cells in acute leukaemia</a> <span>(Liran I. Shlush · Nature, 2014)</span></li>
       <li><a href="https://doi.org/10.1016/j.ccr.2014.02.010">The R882H DNMT3A Mutation Associated with AML Dominantly Inhibits Wild-Type DNMT3A by Blocking Its Ability to Form Active Tetramers</a> <span>(David A. Russler-Germain · Cancer Cell, 2014)</span></li>
       <li><a href="https://doi.org/10.1038/ng.1009">Dnmt3a is essential for hematopoietic stem cell differentiation</a> <span>(Grant A. Challen · Nature Genetics, 2012)</span></li>
       <li><a href="https://doi.org/10.1038/ng.788">Exome sequencing identifies somatic mutations of DNA methyltransferase gene DNMT3A in acute monocytic leukemia</a> <span>(Xiao-Jing Yan · Nature Genetics, 2011)</span></li>
@@ -787,8 +802,8 @@ button.text-button:hover{color:#124569}
       "findings": "Dnmt3a-null HSCs accumulated while progressively losing differentiation capacity. Their methylation and expression patterns support a role for Dnmt3a in silencing stem-cell programs during differentiation.",
       "note": "Published online in December 2011 and assigned to the January 2012 issue.",
       "correspondents": [
-        "goodell",
-        "wei-li"
+        "wei-li",
+        "goodell"
       ],
       "type": "Research article",
       "affiliations": {
@@ -853,8 +868,8 @@ button.text-button:hover{color:#124569}
       "findings": "DNMT3A R882 mutations were linked to reduced SPT-16 recruitment and nucleosome eviction after anthracycline exposure. The resulting impairment of chromatin remodeling and DNA damage responses contributed to drug resistance in the study models.",
       "note": "",
       "correspondents": [
-        "levine",
-        "mukherjee"
+        "mukherjee",
+        "levine"
       ],
       "type": "Research letter",
       "publishedOn": "2016-11-14",
@@ -912,8 +927,8 @@ button.text-button:hover{color:#124569}
       "findings": "Dnmt3a-null HSCs regenerated across at least 12 transplant generations. Progressive, focal loss of DNA methylation at regulatory regions associated with self-renewal accompanied their sustained repopulation.",
       "note": "",
       "correspondents": [
-        "challen",
-        "goodell"
+        "goodell",
+        "challen"
       ],
       "type": "Research article",
       "affiliations": {
@@ -965,9 +980,9 @@ button.text-button:hover{color:#124569}
       "findings": "Oridonin reduced mutant-cell fitness in the study models through pathways involving RIPK1-mediated apoptosis and necroptosis. The work provides preclinical evidence of activity against mutant CH and leukemia.",
       "note": "",
       "correspondents": [
-        "jianwei",
         "sun",
-        "jiang"
+        "jiang",
+        "jianwei"
       ],
       "type": "Research article"
     },
@@ -1063,8 +1078,8 @@ button.text-button:hover{color:#124569}
       "findings": "Kdm3b and Jmjd1c emerged as fitness dependencies in Idh2- and Tet2-mutant HSPCs. Kdm3b loss reduced cytokine receptor expression, including Mpl, and sensitized mutant cells to JAK2 inhibition.",
       "note": "",
       "correspondents": [
-        "levine",
-        "bowman"
+        "bowman",
+        "levine"
       ],
       "type": "Research article",
       "equalNote": "The equal-contribution footnote applies to these two senior byline authors."
@@ -1150,9 +1165,9 @@ button.text-button:hover{color:#124569}
       "findings": "Mitochondrial citrate transport and complex I supported mutant HSPC fitness. Metformin suppressed expansion in preclinical models. UK Biobank metformin use was associated with lower prevalence of DNMT3A R882-mutant CH.",
       "note": "",
       "correspondents": [
-        "vassiliou",
         "gozdecka",
-        "huntly"
+        "huntly",
+        "vassiliou"
       ],
       "type": "Research article",
       "affiliations": {
@@ -1207,8 +1222,8 @@ button.text-button:hover{color:#124569}
       "findings": "DNMT3A R882H altered enhancer methylation and active chromatin marks at stemness loci including Meis1. The aberrant transcriptional program supported leukemogenesis and was sensitive to DOT1L inhibition in the models.",
       "note": "",
       "correspondents": [
-        "greg",
-        "zheng"
+        "zheng",
+        "greg"
       ],
       "type": "Research article"
     },
@@ -1224,9 +1239,9 @@ button.text-button:hover{color:#124569}
       "findings": "This knock-in model developed AML with an expanded immature compartment. The study implicated mTOR–CDK1–EZH2 signaling and reported a response to rapamycin in mutant mice.",
       "note": "",
       "correspondents": [
-        "saijuan",
         "yue-ying-wang",
-        "zhu-chen"
+        "zhu-chen",
+        "saijuan"
       ],
       "type": "Research article"
     },
@@ -1242,8 +1257,8 @@ button.text-button:hover{color:#124569}
       "findings": "Dnmt3a loss increased Dot1l expression and H3K79 methylation at DNA methylation canyons. DOT1L inhibition reduced oncogenic expression and impaired mutant AML growth in multiple preclinical models.",
       "note": "The related 2014 Blood meeting abstract is available through the link below.",
       "correspondents": [
-        "goodell",
-        "rachel-rau"
+        "rachel-rau",
+        "goodell"
       ],
       "type": "Research article",
       "affiliations": {
@@ -1262,9 +1277,9 @@ button.text-button:hover{color:#124569}
       "findings": "The screen identified leukemia dependencies, including KAT2A. Genetic or pharmacologic inhibition impaired AML cell growth and promoted differentiation in the tested systems.",
       "note": "",
       "correspondents": [
-        "yusa",
         "pina",
-        "vassiliou"
+        "vassiliou",
+        "yusa"
       ],
       "type": "Research resource",
       "affiliations": {
@@ -1283,8 +1298,8 @@ button.text-button:hover{color:#124569}
       "findings": "DNMT3A mutations occurred in 23 of 112 AML-M5 cases. Study variants showed altered enzymatic activity or histone affinity, alongside methylation and/or gene-expression differences in mutant cases.",
       "note": "",
       "correspondents": [
-        "saijuan",
-        "zhu-chen"
+        "zhu-chen",
+        "saijuan"
       ],
       "type": "Research article"
     },
@@ -1746,7 +1761,7 @@ const dataset = JSON.parse(document.getElementById('dataset').textContent);
 const people = new Map(dataset.authors.map(author => [author.id, author]));
 const papersById = new Map(dataset.papers.map(paper => [paper.id, paper]));
 const papersByAuthor = new Map(dataset.authors.map(author => [author.id,
-  dataset.papers.filter(paper => paper.correspondents.includes(author.id))]));
+  dataset.papers.filter(paper => paper.correspondents[0] === author.id)]));
 const placementId = (paperId, authorId) => 'paper-' + paperId + '-under-' + authorId;
 const isRecent = paper => !!paper.publishedOn && paper.publishedOn >= dataset.recentSince && paper.publishedOn <= dataset.updatedOn;
 const byYear = (a, b) => a.year - b.year || (a.issueOn || a.publishedOn || '').localeCompare(b.issueOn || b.publishedOn || '') || a.title.localeCompare(b.title);
@@ -1754,6 +1769,7 @@ const dateLabel = value => new Intl.DateTimeFormat('en-US', {
   year:'numeric', month:'short', day:'numeric', timeZone:'UTC'
 }).format(new Date(value));
 const byId = id => document.getElementById(id);
+const paperPlacement = paperId => byId(placementId(paperId, papersById.get(paperId).correspondents[0]));
 const canvas = byId('canvas');
 const lanes = byId('lanes');
 const viewport = byId('map-viewport');
@@ -1806,7 +1822,7 @@ function showPaper(paper) {
     const author = people.get(id);
     const affiliation = paper.affiliations?.[id] || author.affiliation;
     const item = element('li');
-    item.append(element('strong', '', author.name), element('span', 'meta', affiliation + ' · ' + author.city));
+    item.append(element('strong', '', author.name + (id === paper.correspondents[0] ? ' · First corresponding author' : '')), element('span', 'meta', affiliation + ' · ' + author.city));
     correspondents.append(item);
   }
   body.append(correspondents);
@@ -1832,6 +1848,7 @@ function showPaper(paper) {
 }
 
 function openPlacement(authorId, paperId) {
+  if (paperId) authorId = papersById.get(paperId).correspondents[0];
   const branch = byId('author-' + authorId);
   const card = paperId && byId(placementId(paperId, authorId));
   if (branch.hidden || card?.hidden) {
@@ -1892,13 +1909,13 @@ function buildPaper(paper, author) {
   const links = element('div', 'relationships');
   for (const id of paper.correspondents.filter(id => id !== author.id)) {
     const link = actionButton('Co-corresponding · ' + people.get(id).name, 'jump co-link', () => {
-      openPlacement(id, paper.id);
+      openPlacement(id);
     });
     links.append(link);
   }
   const role = eligibleRole(paper);
-  if (role?.source === author.id) {
-    const jump = actionButton('↗ Later correspondence · ' + people.get(role.target).name, 'jump role-link', () => {
+  if (role) {
+    const jump = actionButton('↗ ' + people.get(role.source).name + ' → ' + people.get(role.target).name, 'jump role-link', () => {
       openPlacement(role.target, role.laterPaperId);
     });
     jump.title = 'Shared affiliations on this paper: ' + role.addresses.join(' / ');
@@ -1911,7 +1928,7 @@ function buildPaper(paper, author) {
 }
 
 function publicationStats(papers) {
-  return {count:papers.length, latest:Math.max(...papers.map(paper => paper.year))};
+  return {count:papers.length, latest:papers.length ? Math.max(...papers.map(paper => paper.year)) : 0};
 }
 
 function countLabel(number) {
@@ -1929,7 +1946,7 @@ function buildAuthor(author) {
   const stem = element('div', 'stem');
   const papers = papersByAuthor.get(author.id);
   const stats = publicationStats(papers);
-  summary.append(element('span', 'author-stats', countLabel(stats.count) + ' · Latest ' + stats.latest));
+  summary.append(element('span', 'author-stats', countLabel(stats.count) + (stats.latest ? ' · Latest ' + stats.latest : ' · Co-corresponding only')));
   const years = [...new Set(papers.map(paper => paper.year))].sort();
   for (const year of years) {
     const group = element('div', 'year-group');
@@ -1989,9 +2006,9 @@ function drawLinks() {
   for (const role of edges.roles) {
     const source = byId('author-' + role.source);
     const target = byId('author-' + role.target);
-    const paper = byId(placementId(role.paperId, role.source));
+    const paper = paperPlacement(role.paperId);
     if (source.hidden || target.hidden || paper.hidden) continue;
-    const start = source.open ? paper.querySelector('.title-node') : source.querySelector('summary');
+    const start = source.open && source.contains(paper) ? paper.querySelector('.title-node') : source.querySelector('summary');
     const from = point(start);
     const to = point(target.querySelector('summary'));
     const gutter = Math.min(canvas.offsetWidth - 3, Math.max(from.x, to.x) + 10);
@@ -2006,7 +2023,7 @@ function updateRoleOverview() {
   for (const role of edges.roles) {
     const source = byId('author-' + role.source);
     const target = byId('author-' + role.target);
-    const paper = byId(placementId(role.paperId, role.source));
+    const paper = paperPlacement(role.paperId);
     role.button.hidden = source.hidden || target.hidden || paper.hidden;
   }
   roleOverview.hidden = !edges.rolesVisible || edges.roles.every(role => role.button.hidden);
@@ -2178,7 +2195,7 @@ for (const {author, papers, count, latest} of piSummary) {
   }
   const cell = element('td');
   cell.append(titles);
-  row.append(heading, element('td', '', String(count)), element('td', '', String(latest)), cell);
+  row.append(heading, element('td', '', String(count)), element('td', '', latest ? String(latest) : '—'), cell);
   piRows.append(row);
 }
 
@@ -2190,7 +2207,7 @@ byId('recent-status').textContent = (recentCount ? countLabel(recentCount) : 'No
 function updateCount(papers, authors) {
   const total = dataset.papers.length;
   const label = papers === total ? papers + ' journal articles' : papers + ' of ' + total + ' articles';
-  byId('counts').textContent = label + ' · ' + authors + ' corresponding authors · ' + dataset.yearRange;
+  byId('counts').textContent = label + ' · ' + authors + (authors === 1 ? ' corresponding author' : ' corresponding authors') + ' · ' + dataset.yearRange;
   byId('empty').hidden = papers > 0;
   viewport.hidden = papers === 0;
   for (const id of ['zoom-out', 'zoom-in', 'zoom-reset', 'zoom-fit']) byId(id).disabled = papers === 0;
@@ -2223,13 +2240,14 @@ function applySearch() {
     if (count && terms.length) branch.open = true;
   });
   byId('reset').disabled = !search.value;
+  const matchedAuthors = new Set(dataset.papers.filter(paper => matching.has(paper.id)).flatMap(paper => paper.correspondents));
   let branches = 0;
   for (const author of dataset.authors) {
     const branch = byId('author-' + author.id);
     branch.querySelectorAll('.year-group').forEach(group => {
       group.hidden = !group.querySelector('.paper:not([hidden])');
     });
-    branch.hidden = !branch.querySelector('.year-group:not([hidden])');
+    branch.hidden = !matchedAuthors.has(author.id);
     if (!branch.hidden) {
       if (terms.length) branch.open = true;
       branches++;
