@@ -194,7 +194,7 @@ button.text-button:hover{color:#124569}
   </section>
   <section class="map-section" id="collaborations" aria-labelledby="collaborations-title">
     <h2 id="collaborations-title">Corresponding-author collaborations</h2>
-    <p class="section-description">Find pairs who share a corresponding-author byline and open the papers they published together.</p>
+    <p class="section-description">Find pairs who share a corresponding-author byline and open their shared papers. Includes authors who have no first-corresponding-author papers in this collection.</p>
     <div class="pair-controls">
       <label for="collaborator-filter">Filter by author</label>
       <select id="collaborator-filter"><option value="">All collaborators</option></select>
@@ -206,10 +206,14 @@ button.text-button:hover{color:#124569}
         <tbody id="collaboration-rows"></tbody>
       </table>
     </div>
+    <div id="collaborator-roles" hidden>
+      <h3>Authorship-role links involving other collaborators</h3>
+      <ul id="collaborator-role-list"></ul>
+    </div>
   </section>
   <section class="map-section" id="pi-summary" aria-labelledby="pi-summary-title">
     <h2 id="pi-summary-title">Publication summary by PI</h2>
-    <p class="section-description">Counts and latest years reflect first-corresponding-author papers in this collection. All corresponding authors are listed, including collaborators with zero first-corresponding-author papers.</p>
+    <p class="section-description">Counts and latest years reflect first-corresponding-author papers in this collection. The table includes authors with at least one such paper.</p>
     <div class="table-frame" tabindex="0" role="region" aria-labelledby="pi-summary-title">
       <table class="pi-table" aria-labelledby="pi-summary-title">
         <thead><tr><th scope="col">Corresponding author</th><th scope="col">First-corresponding articles</th><th scope="col">Latest year</th><th scope="col">Publications</th></tr></thead>
@@ -219,10 +223,10 @@ button.text-button:hover{color:#124569}
   </section>
   <details class="notes">
     <summary>Scope and layout</summary>
-    <p>Branches are grouped by publication-time geography, then corresponding author and journal issue year. Advance publications use their online publication year until assigned to a published issue. Each article appears once under the first corresponding author in the published author byline. Other corresponding authors remain visible as collaborator nodes and in the article details and collaboration table.</p>
+    <p>Branches are grouped by publication-time geography, then corresponding author and journal issue year. Advance publications use their online publication year until assigned to a published issue. Each article appears once under the first corresponding author in the published author byline. Authors with at least one first-corresponding-author paper have a main map node and a PI summary row. All corresponding authors remain credited in the article details and collaboration table.</p>
     <p>Geographic columns start with the United States and run west to east according to the westernmost mapped affiliation in each country or U.S. region. Within each column, authors are ordered by longitude, then by latitude from north to south when longitudes tie.</p>
     <p>The map retains previously indexed articles and incorporates new papers from the project folder. The corpus includes selected peer-reviewed reviews. Duplicate copies and background reports are excluded. The 2014 Blood meeting abstract is linked from the related journal article.</p>
-    <p>Teal article links jump to the co-corresponding author’s node. The collaboration table groups shared papers by author pair. Dashed amber arrows remain visible as links between author headings when branches are collapsed and trace first authorship to later correspondence when the first author and the source correspondent share an affiliation listed on the earlier paper. If several qualify, the arrow starts at the eligible corresponding author listed last in the earlier paper’s byline. When that author is a co-correspondent, the arrow starts at their author heading. Shared affiliations document authorship roles and institutional ties.</p>
+    <p>Teal article links open the collaboration table for the paper’s first corresponding author. The collaboration table groups shared papers by author pair. Dashed amber arrows remain visible as links between author headings when branches are collapsed and trace first authorship to later correspondence when the first author and the source correspondent share an affiliation listed on the earlier paper. If several qualify, the arrow starts at the eligible corresponding author listed last in the earlier paper’s byline. When either endpoint has no first-corresponding-author papers, the authorship-role evidence appears in the collaboration section. Shared affiliations document authorship roles and institutional ties.</p>
     <p>Recent highlights use the first online publication date during the month ending on the map update date. Article cards give paraphrased findings and link to the DOI.</p>
   </details>
   <details class="notes">
@@ -1762,6 +1766,8 @@ const people = new Map(dataset.authors.map(author => [author.id, author]));
 const papersById = new Map(dataset.papers.map(paper => [paper.id, paper]));
 const papersByAuthor = new Map(dataset.authors.map(author => [author.id,
   dataset.papers.filter(paper => paper.correspondents[0] === author.id)]));
+const mainAuthors = dataset.authors.filter(author => papersByAuthor.get(author.id).length);
+const mainAuthorIds = new Set(mainAuthors.map(author => author.id));
 const placementId = (paperId, authorId) => 'paper-' + paperId + '-under-' + authorId;
 const isRecent = paper => !!paper.publishedOn && paper.publishedOn >= dataset.recentSince && paper.publishedOn <= dataset.updatedOn;
 const byYear = (a, b) => a.year - b.year || (a.issueOn || a.publishedOn || '').localeCompare(b.issueOn || b.publishedOn || '') || a.title.localeCompare(b.title);
@@ -1907,14 +1913,13 @@ function buildPaper(paper, author) {
   );
   if (isRecent(paper)) title.append(element('span', 'recent-badge', 'Published in the past month'));
   const links = element('div', 'relationships');
-  for (const id of paper.correspondents.filter(id => id !== author.id)) {
-    const link = actionButton('Co-corresponding · ' + people.get(id).name, 'jump co-link', () => {
-      openPlacement(id);
-    });
-    links.append(link);
+  if (paper.correspondents.length > 1) {
+    links.append(actionButton('View co-corresponding collaborators', 'jump co-link', () => {
+      openCollaborations(author.id);
+    }));
   }
   const role = eligibleRole(paper);
-  if (role) {
+  if (role && mainAuthorIds.has(role.source) && mainAuthorIds.has(role.target)) {
     const jump = actionButton('↗ ' + people.get(role.source).name + ' → ' + people.get(role.target).name, 'jump role-link', () => {
       openPlacement(role.target, role.laterPaperId);
     });
@@ -1946,7 +1951,7 @@ function buildAuthor(author) {
   const stem = element('div', 'stem');
   const papers = papersByAuthor.get(author.id);
   const stats = publicationStats(papers);
-  summary.append(element('span', 'author-stats', countLabel(stats.count) + (stats.latest ? ' · Latest ' + stats.latest : ' · Co-corresponding only')));
+  summary.append(element('span', 'author-stats', countLabel(stats.count) + ' · Latest ' + stats.latest));
   const years = [...new Set(papers.map(paper => paper.year))].sort();
   for (const year of years) {
     const group = element('div', 'year-group');
@@ -1961,9 +1966,10 @@ function buildAuthor(author) {
 }
 
 const byGeography = (a, b) => a.lon - b.lon || b.lat - a.lat || a.name.localeCompare(b.name);
-const countries = new Map([['United States', new Map()]]);
+const countries = new Map();
+if (mainAuthors.some(author => author.country === 'United States')) countries.set('United States', new Map());
 // Insertion order makes each group's westernmost author its geographic sort key.
-for (const author of [...dataset.authors].sort(byGeography)) {
+for (const author of [...mainAuthors].sort(byGeography)) {
   if (!countries.has(author.country)) countries.set(author.country, new Map());
   const regions = countries.get(author.country);
   const region = author.country === 'United States' ? author.usRegion : '';
@@ -2141,6 +2147,30 @@ for (const {first, second, papers} of pairs) {
   collaborationRows.append(row);
 }
 
+const collaboratorRoleList = byId('collaborator-role-list');
+for (const paper of dataset.papers) {
+  const role = eligibleRole(paper);
+  if (!role || (mainAuthorIds.has(role.source) && mainAuthorIds.has(role.target))) continue;
+  const later = papersById.get(role.laterPaperId);
+  const item = element('li');
+  item.dataset.authors = [...new Set([...paper.correspondents, role.source, role.target])].join(' ');
+  item.append(
+    element('strong', '', people.get(role.source).name + ' → ' + people.get(role.target).name + ' · ' + paper.year + '–' + later.year),
+    element('p', 'meta', 'Shared affiliation · ' + role.addresses.join(' / ')),
+    articleButton(paper, 'text-button', 'Earlier paper: ' + paper.title),
+    element('span', '', ' · '),
+    articleButton(later, 'text-button', 'Later paper: ' + later.title)
+  );
+  collaboratorRoleList.append(item);
+}
+
+function openCollaborations(authorId) {
+  collaboratorFilter.value = authorId;
+  filterCollaborations();
+  byId('collaborations').scrollIntoView({block:'start'});
+  collaboratorFilter.focus({preventScroll:true});
+}
+
 function filterCollaborations() {
   let count = 0;
   for (const row of collaborationRows.children) {
@@ -2148,6 +2178,10 @@ function filterCollaborations() {
     if (!row.hidden) count++;
   }
   byId('collaboration-count').textContent = count + (count === 1 ? ' author pair' : ' author pairs');
+  for (const item of collaboratorRoleList.children) {
+    item.hidden = !!collaboratorFilter.value && !item.dataset.authors.split(' ').includes(collaboratorFilter.value);
+  }
+  byId('collaborator-roles').hidden = !collaboratorRoleList.querySelector('li:not([hidden])');
 }
 collaboratorFilter.addEventListener('change', filterCollaborations);
 filterCollaborations();
@@ -2177,7 +2211,7 @@ for (const year of timelineYears) {
 }
 
 const piRows = byId('pi-rows');
-const piSummary = dataset.authors.map(author => {
+const piSummary = mainAuthors.map(author => {
   const papers = papersByAuthor.get(author.id);
   return {author, papers, ...publicationStats(papers)};
 }).sort((a, b) => b.latest - a.latest || b.count - a.count || a.author.name.localeCompare(b.author.name));
@@ -2207,7 +2241,7 @@ byId('recent-status').textContent = (recentCount ? countLabel(recentCount) : 'No
 function updateCount(papers, authors) {
   const total = dataset.papers.length;
   const label = papers === total ? papers + ' journal articles' : papers + ' of ' + total + ' articles';
-  byId('counts').textContent = label + ' · ' + authors + (authors === 1 ? ' corresponding author' : ' corresponding authors') + ' · ' + dataset.yearRange;
+  byId('counts').textContent = label + ' · ' + authors + (authors === 1 ? ' first corresponding author' : ' first corresponding authors') + ' · ' + dataset.yearRange;
   byId('empty').hidden = papers > 0;
   viewport.hidden = papers === 0;
   for (const id of ['zoom-out', 'zoom-in', 'zoom-reset', 'zoom-fit']) byId(id).disabled = papers === 0;
@@ -2240,14 +2274,13 @@ function applySearch() {
     if (count && terms.length) branch.open = true;
   });
   byId('reset').disabled = !search.value;
-  const matchedAuthors = new Set(dataset.papers.filter(paper => matching.has(paper.id)).flatMap(paper => paper.correspondents));
   let branches = 0;
-  for (const author of dataset.authors) {
+  for (const author of mainAuthors) {
     const branch = byId('author-' + author.id);
     branch.querySelectorAll('.year-group').forEach(group => {
       group.hidden = !group.querySelector('.paper:not([hidden])');
     });
-    branch.hidden = !matchedAuthors.has(author.id);
+    branch.hidden = !branch.querySelector('.year-group:not([hidden])');
     if (!branch.hidden) {
       if (terms.length) branch.open = true;
       branches++;
@@ -2282,7 +2315,7 @@ byId('zoom-fit').addEventListener('click', () => {
   viewport.scrollIntoView({block:'nearest'});
 });
 byId('zoom-reset').addEventListener('click', () => setMapZoom('normal', 1));
-updateCount(dataset.papers.length, dataset.authors.length);
+updateCount(dataset.papers.length, mainAuthors.length);
 updateRoleOverview();
 updateMapLayout();
 const mapObserver = new ResizeObserver(scheduleMapLayout);
